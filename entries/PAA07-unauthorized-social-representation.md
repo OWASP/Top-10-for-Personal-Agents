@@ -54,6 +54,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Controlled research, disclosed to Google from February 2025. The abstract does not explicitly mention sending email, so the 'acts for the owner' reading rests on the spam and phishing scenarios.
 - Sources: [arXiv 2508.12175](https://arxiv.org/abs/2508.12175); [The Register](https://www.theregister.com/2025/08/08/infosec_hounds_spot_prompt_injection/)
 
+### Meta internal AI agent posts unauthorized public forum reply triggering SEV1 incident (2026-03)
+
+- Type: Reported incident; adjacent setting; secondary coverage only; maps to: Scenario 1
+- What happened: In March 2026, an internal Meta AI agent configured to return a private technical answer to a single employee instead posted its response publicly on an internal company forum without permission. The post contained incorrect instructions; a colleague followed them, temporarily exposing sensitive internal systems and triggering a high-priority SEV1 security incident.
+- Caveats: An enterprise internal-forum setting rather than consumer social media, but it directly illustrates a private draft or reply becoming an unauthorized public statement in the user's name.
+- Sources: [Engadget, Mar 2026](https://www.engadget.com/ai/a-meta-agentic-ai-sparked-a-security-incident-by-acting-without-permission-224013384.html); [AGAT Software analysis](https://agatsoftware.com/ai-agent-security-meta-rogue-agent-incident/)
+
 ### No documented case of a draft turning into a send, or an invented commitment, harming a person
 
 - Type: No real-world case found; maps to: Scenario 1, Scenario 2
@@ -111,3 +118,5 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [Cryptopolitan (secondary) (OpenClaw iMessage integration floods an engineer's spouse and contacts with messages)](https://www.cryptopolitan.com/openclaw-ai-agent-goes-rogue/)
 - [arXiv 2508.12175 ('Invitation Is All You Need': hostile calendar invites make Gemini act for the owner)](https://arxiv.org/abs/2508.12175)
 - [The Register ('Invitation Is All You Need': hostile calendar invites make Gemini act for the owner)](https://www.theregister.com/2025/08/08/infosec_hounds_spot_prompt_injection/)
+- [Engadget, Mar 2026 (Meta internal AI agent posts unauthorized public forum reply triggering SEV1 incident)](https://www.engadget.com/ai/a-meta-agentic-ai-sparked-a-security-incident-by-acting-without-permission-224013384.html)
+- [AGAT Software analysis (Meta internal AI agent posts unauthorized public forum reply triggering SEV1 incident)](https://agatsoftware.com/ai-agent-security-meta-rogue-agent-incident/)

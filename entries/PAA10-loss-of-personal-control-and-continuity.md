@@ -71,6 +71,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Single first-person account; see PAA07.
 - Sources: [The engineer's post](https://chrisboyd.me/blog/openclaw-meltdown/)
 
+### Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends (2026-03)
+
+- Type: Reported incident; direct match; secondary coverage only; maps to: Scenario 2
+- What happened: In February and March 2026, Google executed a wave of account suspensions returning 403 errors that locked out users—including paying subscribers—whose self-hosted OpenClaw agents routed automated traffic through Gemini and Antigravity developer backends in violation of Terms of Service, abruptly cutting off active personal agent workflows.
+- Caveats: Users affected were routing third-party local agents through subsidized developer backends; documented reports confirm abrupt workflow cutoffs rather than permanent loss of personal financial obligations or records.
+- Sources: [Secure.com analysis, 2026](https://www.secure.com/blog/cybersecurity/google-bans-openclaw-users-a-warning-shot-for-the-agentic-ai-era); [Grith analysis, 2026](https://grith.ai/blog/openclaw-banned-what-it-means)
+
 ### No documented case of a suspended agent account stranding a person's obligations or records
 
 - Type: No real-world case found; maps to: Scenario 2
@@ -127,3 +134,5 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [Silicon UK on the Garante fine (Replika removes erotic roleplay (2023) and OpenAI retires GPT-4o (2026))](https://www.silicon.co.uk/cloud/ai/italy-replika-ai-fine-614621)
 - [Reco write-up (Moltbook exposure leaves agent API tokens and emails to be rotated)](https://www.reco.ai/blog/openclaw-the-ai-agent-security-crisis-unfolding-right-now)
 - [The engineer's post (Runaway iMessage agent stopped only by pulling the power cord)](https://chrisboyd.me/blog/openclaw-meltdown/)
+- [Secure.com analysis, 2026 (Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends)](https://www.secure.com/blog/cybersecurity/google-bans-openclaw-users-a-warning-shot-for-the-agentic-ai-era)
+- [Grith analysis, 2026 (Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends)](https://grith.ai/blog/openclaw-banned-what-it-means)
