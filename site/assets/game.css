@@ -94,6 +94,35 @@
   box-shadow:0 0 0 3px color-mix(in srgb,var(--nc,#2563eb) 22%,transparent),0 4px 14px rgba(15,23,42,.14);
 }
 
+/* Interactive 3D Node Drilldown Drawer */
+.drilldown{
+  position:absolute;right:14px;bottom:14px;width:min(360px,calc(100% - 28px));max-height:calc(100% - 28px);
+  overflow-y:auto;z-index:8;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(10px);
+  border:1.5px solid #cbd5e1;border-top:4px solid var(--dc,#2563eb);border-radius:12px;
+  padding:14px 16px;color:#0f172a;
+  box-shadow:0 16px 36px rgba(15,23,42,.22);
+  display:none;
+}
+.drilldown.open{display:block;animation:ddIn .18s ease}
+@keyframes ddIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.dd-kicker{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dc,#2563eb)}
+.dd-head h3{margin:2px 0 0;font-size:1.05rem;line-height:1.25;color:#0f172a}
+.dd-close{
+  flex:none;width:28px;height:28px;border-radius:7px;border:1px solid #cbd5e1;background:#f8fafc;
+  color:#334155;font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center;
+}
+.dd-close:hover{background:#e2e8f0;color:#0f172a}
+.dd-sec{margin-top:9px;font-size:13px;line-height:1.48;color:#334155}
+.dd-sec strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;margin-bottom:2px}
+.dd-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dd-pill{
+  padding:4px 9px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;
+  color:#0f172a;font:700 12px/1.2 inherit;cursor:pointer;transition:border-color .15s,background .15s;
+}
+.dd-pill:hover{border-color:var(--dc,#2563eb);background:#eff6ff;color:#1d4ed8}
+
 .stage-legend{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
   padding:10px 16px;background:#f8fafc;border-top:1px solid #e2e8f0;

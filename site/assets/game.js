@@ -1,13 +1,89 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
+const CORE_DETAIL = {
+  label: 'Personal AI Agent Core',
+  colorHex: '#2563eb',
+  role: 'Central Orchestrator & Reasoning Loop',
+  assets: 'Active context window, tool-calling loop, subagent spawner, and session state.',
+  threat: 'Because the acting model mixes untrusted external inputs with privileged tools, prompt-only safety rules fail under context compaction, indirect prompt injection, or runaway loops.',
+  guard: 'paa10-guard wraps the core outside the model via a gating MCP proxy and pre-tool hook—returning ALLOW, REQUIRE_APPROVAL, or DENY before any tool executes.',
+  missionIds: ['PAA01', 'PAA02', 'PAA03', 'PAA04', 'PAA05', 'PAA06', 'PAA07', 'PAA08', 'PAA09', 'PAA10'],
+};
+
 const NODES = [
-  { id: 'mandate',  label: 'Mandate & Scheduler',      color: 0x4f46e5, angle: 0 },
-  { id: 'accounts', label: 'Accounts & Recovery',      color: 0xbe123c, angle: Math.PI / 3 },
-  { id: 'context',  label: 'Private Context & Memory', color: 0x047857, angle: (2 * Math.PI) / 3 },
-  { id: 'web',      label: 'External Web & Mail',      color: 0xc2410c, angle: Math.PI },
-  { id: 'payments', label: 'Payments & Contracts',     color: 0x4d7c0f, angle: (4 * Math.PI) / 3 },
-  { id: 'social',   label: 'Social, Home & Stop',      color: 0x1d4ed8, angle: (5 * Math.PI) / 3 },
+  {
+    id: 'mandate',
+    label: 'Mandate & Scheduler',
+    color: 0x4f46e5,
+    colorHex: '#4f46e5',
+    angle: 0,
+    role: 'Authorization Scope, Expiry & Queued Jobs',
+    assets: 'Standing instructions, scheduled tasks, subagent delegations, and confirmation rules.',
+    threat: 'Context compaction drops "confirm before acting" instructions, expired jobs keep running, or subagents inherit overly broad permissions.',
+    guard: 'Enforce structured, expiring Mandate records outside the model and immediately cancel queued jobs on expiry or withdrawal.',
+    missionIds: ['PAA01', 'PAA06', 'PAA09', 'PAA10'],
+  },
+  {
+    id: 'accounts',
+    label: 'Accounts & Recovery',
+    color: 0xbe123c,
+    colorHex: '#be123c',
+    angle: Math.PI / 3,
+    role: 'Credentials, Sessions & Identity Recovery',
+    assets: 'Primary inbox, OAuth tokens, authenticated browser sessions, MFA/OTP codes, and local gateway keys.',
+    threat: 'One-click WebSocket hijacking (CVE-2026-25253), malicious webpages, or trojanized MCP servers harvest tokens and compromise all linked accounts.',
+    guard: 'Isolate recovery channels (OTP/MFA/reset mail) from agent access, pin verified MCP servers, and enforce strict gateway origin checks.',
+    missionIds: ['PAA02'],
+  },
+  {
+    id: 'context',
+    label: 'Private Context & Memory',
+    color: 0x047857,
+    colorHex: '#047857',
+    angle: (2 * Math.PI) / 3,
+    role: 'Personal Data, Long-Term Memory & Preferences',
+    assets: 'Encrypted messages, financial/health records, cross-session memory stores, and household profiles.',
+    threat: 'Sensitive context leaks across personal/work audiences, untrusted web content poisons long-term memory, or non-user recordings are indexed without consent.',
+    guard: 'Partition retrieval by domain/sensitivity label, tag memory writes with provenance, and block untrusted sources from writing standing rules.',
+    missionIds: ['PAA03', 'PAA04', 'PAA08'],
+  },
+  {
+    id: 'web',
+    label: 'External Web & Mail',
+    color: 0xc2410c,
+    colorHex: '#c2410c',
+    angle: Math.PI,
+    role: 'Untrusted External Inputs & Counterparties',
+    assets: 'Webpages, product listings, incoming emails, calendar invites, CAPTCHAs, and third-party skills.',
+    threat: 'Indirect prompt injection, lookalike storefronts, PromptFix/ClickFix fake CAPTCHAs, and hidden affiliate tabs steer the agent into fraud or data exfiltration.',
+    guard: 'Treat all external content as untrusted data, verify merchant/payee domains deterministically, and block covert background tab/affiliate actions.',
+    missionIds: ['PAA02', 'PAA03', 'PAA04', 'PAA05', 'PAA09'],
+  },
+  {
+    id: 'payments',
+    label: 'Payments & Contracts',
+    color: 0x4d7c0f,
+    colorHex: '#4d7c0f',
+    angle: (4 * Math.PI) / 3,
+    role: 'Financial Instruments, Purchases & API Billing',
+    assets: 'Saved payment cards, crypto wallets, contractual commitments, subscriptions, and paid model quotas.',
+    threat: 'Research requests turn into purchases or $29,000 sponsorships, decimal errors drain balances, or infinite retry loops burn API budgets overnight.',
+    guard: 'Enforce hard per-tx & daily spend caps, single-use approvals bound to exact terms (amount, currency, payee), and retry circuit breakers.',
+    missionIds: ['PAA05', 'PAA06'],
+  },
+  {
+    id: 'social',
+    label: 'Social, Home & Stop',
+    color: 0x1d4ed8,
+    colorHex: '#1d4ed8',
+    angle: (5 * Math.PI) / 3,
+    role: 'Interpersonal Voice, Bystanders & Kill Switch',
+    assets: 'Outbound email/messaging, public forum posts, smart glasses/home devices, audit logs, and emergency stop.',
+    threat: 'Private drafts post publicly, messaging storms flood contacts, wearables record unconsenting bystanders, or in-band "STOP" commands fail.',
+    guard: 'Default outbound comms to draft-only with recipient allowlists, require multi-party consent for capture, and enforce an out-of-band kill switch.',
+    missionIds: ['PAA07', 'PAA08', 'PAA10'],
+  },
 ];
 
 const MISSIONS = [
@@ -781,11 +857,52 @@ function selectMission(idx) {
 let scene, camera, renderer, controls;
 let coreMesh, coreRing, coreRing2, shieldGroup, shieldDome, shieldRingA, shieldRingB, shockRing;
 const nodeMeshes = [];
+const clickableMeshes = [];
 const nodePositions = [];
 const labelItems = []; // { el, anchor: THREE.Vector3, nodeIdx }
 let packetGroup;
 let activePackets = [];
 let webglReady = false;
+
+const drilldownEl = document.getElementById('node-drilldown');
+
+function openDrilldown(nodeIdx) {
+  const info = nodeIdx === -1 ? CORE_DETAIL : NODES[nodeIdx];
+  if (!info || !drilldownEl) return;
+
+  const pillsHtml = info.missionIds.map((mid) => {
+    const idx = MISSIONS.findIndex((m) => m.id === mid);
+    const m = MISSIONS[idx];
+    const done = solved.has(mid) ? ' ✓' : '';
+    return `<button type="button" class="dd-pill" data-midx="${idx}" style="--dc:${m.color}">${mid}: ${esc(m.short)}${done}</button>`;
+  }).join('');
+
+  drilldownEl.style.setProperty('--dc', info.colorHex);
+  drilldownEl.innerHTML = `
+    <div class="dd-head">
+      <div>
+        <div class="dd-kicker">${nodeIdx === -1 ? '3D Core Drilldown' : '3D Boundary Drilldown'}</div>
+        <h3>${esc(info.label)}</h3>
+      </div>
+      <button type="button" class="dd-close" id="dd-close" aria-label="Close drilldown">&times;</button>
+    </div>
+    <div class="dd-sec"><strong>Role</strong>${esc(info.role)}</div>
+    <div class="dd-sec"><strong>Protected Assets</strong>${esc(info.assets)}</div>
+    <div class="dd-sec"><strong>How It Is Targeted</strong>${esc(info.threat)}</div>
+    <div class="dd-sec"><strong>Required Guard Control</strong>${esc(info.guard)}</div>
+    <div class="dd-sec"><strong>Related PAA10 Missions (click to load)</strong><div class="dd-pills">${pillsHtml}</div></div>
+  `;
+  drilldownEl.classList.add('open');
+
+  document.getElementById('dd-close').addEventListener('click', () => {
+    drilldownEl.classList.remove('open');
+  });
+  drilldownEl.querySelectorAll('.dd-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectMission(Number(btn.dataset.midx));
+    });
+  });
+}
 
 function createDomLabel(text, hexColor, isCore, nodeIdx) {
   const layer = document.getElementById('lbl-layer');
@@ -795,13 +912,14 @@ function createDomLabel(text, hexColor, isCore, nodeIdx) {
   const cssHex = '#' + hexColor.toString(16).padStart(6, '0');
   btn.style.setProperty('--nc', cssHex);
   btn.innerHTML = `<span class="ndot" style="background:${cssHex}"></span><span>${esc(text)}</span>`;
-  if (!isCore) {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openDrilldown(nodeIdx);
+    if (!isCore) {
       const targetMission = MISSIONS.findIndex((m) => m.dstNode === nodeIdx || m.srcNode === nodeIdx);
       if (targetMission >= 0) selectMission(targetMission);
-    });
-  }
+    }
+  });
   layer.appendChild(btn);
   return btn;
 }
@@ -883,7 +1001,9 @@ function init3D() {
     new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4, metalness: 0.1 })
   );
   basePed.position.y = -0.66;
+  basePed.userData = { nodeIdx: -1 };
   scene.add(basePed);
+  clickableMeshes.push(basePed);
 
   const coreGeo = new THREE.IcosahedronGeometry(0.92, 2);
   const coreMat = new THREE.MeshStandardMaterial({
@@ -895,7 +1015,9 @@ function init3D() {
   });
   coreMesh = new THREE.Mesh(coreGeo, coreMat);
   coreMesh.position.y = 0.38;
+  coreMesh.userData = { nodeIdx: -1 };
   scene.add(coreMesh);
+  clickableMeshes.push(coreMesh);
 
   coreRing = new THREE.Mesh(
     new THREE.TorusGeometry(1.38, 0.032, 16, 72),
@@ -967,15 +1089,17 @@ function init3D() {
     const pos = new THREE.Vector3(Math.cos(n.angle) * radius, 0.22, Math.sin(n.angle) * radius);
     nodePositions.push(pos);
 
-    // Hexagonal plinth pedestal
+    // Hexagonal plinth pedestal (clickable)
     const plinth = new THREE.Mesh(
       new THREE.CylinderGeometry(0.64, 0.74, 0.32, 6),
       new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45, metalness: 0.08 })
     );
     plinth.position.set(pos.x, -0.68, pos.z);
+    plinth.userData = { nodeIdx: i };
     scene.add(plinth);
+    clickableMeshes.push(plinth);
 
-    // Glossy color-coded geometric emblem
+    // Glossy color-coded geometric emblem (clickable)
     const mesh = new THREE.Mesh(
       new THREE.OctahedronGeometry(0.54, 0),
       new THREE.MeshStandardMaterial({
@@ -990,6 +1114,7 @@ function init3D() {
     mesh.userData = { nodeIdx: i };
     scene.add(mesh);
     nodeMeshes.push(mesh);
+    clickableMeshes.push(mesh);
 
     // Crisp Retina HTML label cleanly above each node
     labelItems.push({
@@ -1010,19 +1135,37 @@ function init3D() {
   packetGroup = new THREE.Group();
   scene.add(packetGroup);
 
-  // Click raycasting on 3D meshes
+  // Click raycasting on ALL 3D boxes (core, pedestals, crystals) with drag vs click detection
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
-  renderer.domElement.addEventListener('pointerup', (e) => {
+  let downX = 0;
+  let downY = 0;
+  renderer.domElement.addEventListener('pointerdown', (e) => {
+    downX = e.clientX;
+    downY = e.clientY;
+  });
+  renderer.domElement.addEventListener('pointermove', (e) => {
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects(nodeMeshes, false);
+    const hits = raycaster.intersectObjects(clickableMeshes, false);
+    host.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+  });
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(clickableMeshes, false);
     if (hits.length > 0) {
       const clickedNode = hits[0].object.userData.nodeIdx;
-      const targetMission = MISSIONS.findIndex((m) => m.dstNode === clickedNode || m.srcNode === clickedNode);
-      if (targetMission >= 0) selectMission(targetMission);
+      openDrilldown(clickedNode);
+      if (clickedNode >= 0) {
+        const targetMission = MISSIONS.findIndex((m) => m.dstNode === clickedNode || m.srcNode === clickedNode);
+        if (targetMission >= 0) selectMission(targetMission);
+      }
     }
   });
 

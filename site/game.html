@@ -4,8 +4,8 @@
 <meta name="description" content="Interactive 3D educational game to study the OWASP Top 10 for Personal AI Agents: attack scenarios, vulnerable code, mitigation strategies, and paa10-guard code examples.">
 <meta name="theme-color" content="#070c18">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E10%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=20261210">
-<link rel="stylesheet" href="assets/game.css?v=20261210">
+<link rel="stylesheet" href="assets/style.css?v=20261210b">
+<link rel="stylesheet" href="assets/game.css?v=20261210b">
 <script type="importmap">
 {
   "imports": {
@@ -27,7 +27,7 @@
   <section class="hud" aria-label="Game progress">
     <div class="hud-title">
       <span class="hud-badge">3D Security Lab</span>
-      <h1>Defend the Personal AI Agent — PAA01 to PAA10</h1>
+      <h1>Defend the Personal AI Agent - PAA01 to PAA10</h1>
     </div>
     <div class="hud-stats">
       <div class="hstat"><b id="xp-val">0</b><span>XP</span></div>
@@ -43,14 +43,17 @@
     <!-- 3D Interactive Agent Arena -->
     <div class="stage-card">
       <div class="stage-top">
-        <div class="stage-status"><span class="stage-dot" id="stage-dot"></span><span id="stage-state">Attack Active — Unprotected</span></div>
+        <div class="stage-status"><span class="stage-dot" id="stage-dot"></span><span id="stage-state">Attack Active - Unprotected</span></div>
         <div class="stage-controls">
           <button type="button" class="sctl attack" id="btn-sim-attack">&#9654; Simulate Attack</button>
           <button type="button" class="sctl guard" id="btn-sim-guard">&#128737; Activate Guard</button>
           <button type="button" class="sctl" id="btn-reset-cam">Reset 3D View</button>
         </div>
       </div>
-      <div id="canvas-host" role="img" aria-label="Interactive 3D Personal AI Agent security architecture arena"><div class="lbl-layer" id="lbl-layer"></div></div>
+      <div id="canvas-host" role="img" aria-label="Interactive 3D Personal AI Agent security architecture arena">
+        <div class="lbl-layer" id="lbl-layer"></div>
+        <aside class="drilldown" id="node-drilldown" aria-label="3D node drilldown details"></aside>
+      </div>
       <div class="stage-caption" id="stage-caption">Loading 3D Agent Arena...</div>
       <div class="stage-legend">
         <span><strong style="color:#2563eb">&#9679;</strong> Agent Core &nbsp; <strong style="color:#dc2626">&#9679;</strong> Threat Packet &nbsp; <strong style="color:#16a34a">&#9679;</strong> paa10-guard Shield</span>
@@ -93,6 +96,6 @@
 <footer><div class="wrap"><div><b>OWASP Top 10 for Personal AI Agents (PAA10)</b><br>Draft v0.1. An official OWASP documentation project. Licensed under Apache 2.0.</div>
 <div>Maintained by <a href="https://github.com/kenhuangus" rel="noopener">Ken Huang (kenhuangus)</a><br><a href="https://github.com/OWASP/Top-10-for-Personal-Agents" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/kenhuangus/paa10-guard" rel="noopener">paa10-guard Reference Mitigation</a></div></div></footer>
 
-<script src="assets/site.js?v=20261210"></script>
-<script type="module" src="assets/game.js?v=20261210"></script>
+<script src="assets/site.js?v=20261210b"></script>
+<script type="module" src="assets/game.js?v=20261210b"></script>
 </body></html>
