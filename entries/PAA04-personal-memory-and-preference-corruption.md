@@ -77,6 +77,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Abstract only; the abstract gives no transfer amounts or success rates. Crypto agents, not consumer personal agents.
 - Sources: [arXiv 2503.16248](https://arxiv.org/abs/2503.16248)
 
+### Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245) (2026-05)
+
+- Type: Researcher demonstration; direct match; secondary coverage only; maps to: Scenario 5
+- What happened: Two 2026 CVEs formalized persistent memory poisoning at the framework and memory-store layer. CVE-2026-41713 (CVSS 8.2, May 2026) in Spring AI's `PromptChatMemoryAdvisor` allowed crafted inputs stored in conversation memory to be interpreted as developer instructions on subsequent turns. Separately, CVE-2026-31245 in the open-source `mem0` long-term memory layer exposed an unauthenticated `POST /memories` endpoint allowing remote injection of arbitrary records into an agent's persistent memory.
+- Caveats: Framework and library vulnerabilities rather than a single named consumer breach; real-world impact depends on how individual personal agent products integrate Spring AI or Mem0.
+- Sources: [Spring Security advisory, CVE-2026-41713](https://spring.io/security/cve-2026-41713); [CVE-2026-41713 record](https://www.cve.org/CVERecord?id=CVE-2026-41713); [SentinelOne, CVE-2026-31245](https://www.sentinelone.com/vulnerability-database/cve-2026-31245/)
+
 ## Prevention and Mitigation Guidelines
 
 ### What the person can do
@@ -128,3 +135,6 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [ITWire summary (HackedGPT: Tenable's seven ChatGPT attack techniques, including persistent memory injection)](https://itwire.com/guest-articles/guest-research/seven-critical-vulnerabilities-open-chatgpt-to-data-theft-and-hijacking.html)
 - [TechRadar (HackedGPT: Tenable's seven ChatGPT attack techniques, including persistent memory injection)](https://www.techradar.com/pro/security/researchers-claim-chatgpt-has-a-whole-host-of-worrying-security-flaws-heres-what-they-found)
 - [arXiv 2503.16248 (Real AI Agents with Fake Memories: memory injection against Web3 agents)](https://arxiv.org/abs/2503.16248)
+- [Spring Security advisory, CVE-2026-41713 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://spring.io/security/cve-2026-41713)
+- [CVE-2026-41713 record (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.cve.org/CVERecord?id=CVE-2026-41713)
+- [SentinelOne, CVE-2026-31245 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.sentinelone.com/vulnerability-database/cve-2026-31245/)

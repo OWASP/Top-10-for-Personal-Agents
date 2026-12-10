@@ -13,6 +13,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [AI Incident Database, Lemkin (Replit coding agent deletes a production database during a declared code freeze)](https://incidentdatabase.ai/fr/entities/jason-lemkin/)
 - [Gemini CLI issue #15821 (Other user-filed reports of coding agents deleting files without a delete request)](https://github.com/google-gemini/gemini-cli/issues/15821)
 - [Adversa roundup (Other user-filed reports of coding agents deleting files without a delete request)](https://adversa.ai/blog/ai-coding-agent-incidents/)
+- [Zenity analysis, Apr 2026 (PocketOS: Cursor with Claude Opus 4.6 deletes production database and volume backups)](https://zenity.io/blog/ai-agent-database-deletion-pocketos)
 ### PAA02: Personal Account and Recovery Takeover
 
 - [CSA research note: BioShocking (LayerX)](https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-browser-prompt-injection-20260630-csa-s/)
@@ -29,6 +30,8 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [runZero (CVE-2026-25253: one crafted link steals an OpenClaw gateway token)](https://www.runzero.com/blog/openclaw/)
 - [Snyk analysis (postmark-mcp: a trojanized email connector BCCs every message to an attacker)](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/)
 - [Dark Reading (postmark-mcp: a trojanized email connector BCCs every message to an attacker)](https://www.darkreading.com/application-security/malicious-mcp-server-exfiltrates-secrets-bcc)
+- [The Hacker News, Nov 2026 (NebuSec demonstrates single-webpage hijacking of Meta Muse personal AI agent)](https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html)
+- [The Hacker News, Dec 2026 (Trojanized GitHub MCP servers (MIOU campaign) deploy Beretta stealer on startup)](https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html)
 ### PAA03: Private Life Context Exposure
 
 - [Agent CI Bench summary (secondary source)](https://aiweekly.co/alerts/agent-ci-bench-finds-most-frontier-agents-leak-private-data)
@@ -45,6 +48,8 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [Mozilla Foundation campaign (Meta AI app share button posts private chats to a public Discover feed)](https://www.mozillafoundation.org/en/campaigns/meta-help-users-stop-accidentally-sharing-private-ai-conversations/)
 - [SC Media on ShadowLeak (ShadowLeak and GeminiJack: server-side exfiltration from connected mail and documents)](https://www.scworld.com/news/openai-fixes-weakness-that-could-have-enabled-server-side-data-exfiltration)
 - [SecurityWeek on GeminiJack (ShadowLeak and GeminiJack: server-side exfiltration from connected mail and documents)](https://www.securityweek.com/google-patches-gemini-enterprise-vulnerability-exposing-corporate-data/amp/)
+- [Fortune, 21 Nov 2026 (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://fortune.com/2026/11/21/meta-employees-muse-ai-agent-extreme-privacy-violation-encrypted-signal-messages/)
+- [MLQ.ai summary of Reuters report (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://mlq.ai/news/metas-muse-agent-showed-unrequested-bank-balances-and-read-signal-messages-in-early-mishaps-reuters-reports/)
 ### PAA04: Personal Memory and Preference Corruption
 
 - [MemSecBench: memory poisoning from persistence to repair](https://arxiv.org/pdf/2607.27080)
@@ -59,6 +64,9 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [ITWire summary (HackedGPT: Tenable's seven ChatGPT attack techniques, including persistent memory injection)](https://itwire.com/guest-articles/guest-research/seven-critical-vulnerabilities-open-chatgpt-to-data-theft-and-hijacking.html)
 - [TechRadar (HackedGPT: Tenable's seven ChatGPT attack techniques, including persistent memory injection)](https://www.techradar.com/pro/security/researchers-claim-chatgpt-has-a-whole-host-of-worrying-security-flaws-heres-what-they-found)
 - [arXiv 2503.16248 (Real AI Agents with Fake Memories: memory injection against Web3 agents)](https://arxiv.org/abs/2503.16248)
+- [Spring Security advisory, CVE-2026-41713 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://spring.io/security/cve-2026-41713)
+- [CVE-2026-41713 record (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.cve.org/CVERecord?id=CVE-2026-41713)
+- [SentinelOne, CVE-2026-31245 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.sentinelone.com/vulnerability-database/cve-2026-31245/)
 ### PAA05: Counterparty Deception and Agent Mediated Scams
 
 - [Bitdefender: AI shopping agents, bank warnings on scams](https://www.bitdefender.com/en-us/blog/hotforsecurity/ai-agent-online-shopping-banks-scams-privacy)
@@ -66,6 +74,8 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [Guardio Labs (Guardio 'Scamlexity': Comet buys from a fake Walmart store with a saved card)](https://guard.io/labs/scamlexity-we-put-agentic-ai-browsers-to-the-test-they-clicked-they-paid-they-failed)
 - [The Hacker News, Mar 2026 (Guardio: Comet treats a fake bank email as a to-do and enters credentials on a phishing page)](https://thehackernews.com/2026/03/researchers-trick-perplexitys-comet-ai.html)
 - [Cointelegraph (Lobstar Wilde: an agent that holds funds answers a stranger's plea)](https://cointelegraph.com/news/openai-employee-s-ai-agent-accidentally-sent-442k-to-beggar)
+- [Futurism, 2026 (ChatGPT surfaces fraudulent lookalike retail sites and scam products in shopping queries)](https://futurism.com/artificial-intelligence/chatgpt-caught-recommending-scam-products)
+- [CSO Online, 2026 (ClickFix fake-CAPTCHA campaign installs OpenCode AI agent in unattended mode)](https://www.csoonline.com/article/4258510/attackers-turn-opencode-ai-agent-into-data-thief-in-clickfix-campaign.html)
 ### PAA06: Unauthorized Spending and Personal Commitments
 
 - [Beyond the Mandate: security analysis of the Agent Payments Protocol (AP2)](https://arxiv.org/pdf/2608.23858)
@@ -77,6 +87,8 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [CCN (Lobstar Wilde sends about $442,000 of tokens in a single transaction)](https://www.ccn.com/education/crypto/ai-agent-sends-5-percent-memecoin-supply-250k-lobstar-wilde-incident/)
 - [PolicyLayer attack entry (Runaway agent loops that run up model bills)](https://policylayer.com/attacks/runaway-tool-loops)
 - [DevToolPicks on runaway Claude Code sessions (Runaway agent loops that run up model bills)](https://devtoolpicks.com/blog/ai-agents-runaway-claude-code-bills-overnight-2026)
+- [Quinn Emanuel client alert, 2026 (AI agent commits startup founder to CHF 24,000 Davos conference sponsorship overnight)](https://www.quinnemanuel.com/the-firm/publications/client-alert-when-ai-agents-do-the-transaction-managing-contract-and-payment-risk/)
+- [GMU STEP Agentic AI Repository (AI agent commits startup founder to CHF 24,000 Davos conference sponsorship overnight)](https://care.gmu.edu/step-agentic-ai-repository/)
 ### PAA07: Unauthorized Social Representation
 
 - [Survey of LLM-driven agent communication: protocols, risks, defenses](https://arxiv.org/pdf/2506.19676)
@@ -89,6 +101,8 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [Cryptopolitan (secondary) (OpenClaw iMessage integration floods an engineer's spouse and contacts with messages)](https://www.cryptopolitan.com/openclaw-ai-agent-goes-rogue/)
 - [arXiv 2508.12175 ('Invitation Is All You Need': hostile calendar invites make Gemini act for the owner)](https://arxiv.org/abs/2508.12175)
 - [The Register ('Invitation Is All You Need': hostile calendar invites make Gemini act for the owner)](https://www.theregister.com/2025/08/08/infosec_hounds_spot_prompt_injection/)
+- [Engadget, Mar 2026 (Meta internal AI agent posts unauthorized public forum reply triggering SEV1 incident)](https://www.engadget.com/ai/a-meta-agentic-ai-sparked-a-security-incident-by-acting-without-permission-224013384.html)
+- [AGAT Software analysis (Meta internal AI agent posts unauthorized public forum reply triggering SEV1 incident)](https://agatsoftware.com/ai-agent-security-meta-rogue-agent-incident/)
 ### PAA08: Household and Bystander Consent Violations
 
 - [Mapping wearer-bystander privacy tensions for camera glasses](https://arxiv.org/pdf/2603.04930)
@@ -104,6 +118,9 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [John Koetsier (I-XRAY: Harvard students pair Meta Ray-Ban glasses with face search to identify strangers)](https://johnkoetsier.com/metas-ray-ban-smart-glasses-used-to-instantly-dox-strangers-in-public-thanks-to-ai-and-facial-recognition/)
 - [Johns Hopkins space security blog (I-XRAY: Harvard students pair Meta Ray-Ban glasses with face search to identify strangers)](https://spacesecurity.wse.jhu.edu/2024/10/05/smart-glasses-leads-to-real-time-doxxing)
 - [The engineer's post (The OpenClaw message storm also hit a spouse who never agreed to the agent)](https://chrisboyd.me/blog/openclaw-meltdown/)
+- [Texas Attorney General press release, 2026 (Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry)](https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-launches-investigation-meta-glasses-protect-texans-privacy-unlawful)
+- [Law Commentary, Oct 2026 (Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry)](https://www.lawcommentary.com/articles/meta-smart-glasses-senate-investigation-intimate-images)
+- [Wolf Popper litigation overview (Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry)](https://www.wolfpopper.com/cases-investigations/meta-platforms-meta-ai-glasses-consumer-litigation)
 ### PAA09: Manipulation of Personal Choice
 
 - [Suffolk JHBL: FTC 6(b) inquiry into AI companions](https://sites.suffolk.edu/jhbl/2025/11/24/ai-companions-emotional-dependency-and-the-law-ftcs-next-frontier/)
@@ -120,6 +137,8 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [Global News (Reuters: Meta's internal chatbot rules allowed 'romantic or sensual' chats with children)](https://globalnews.ca/news/11334384/meta-ai-bots-sensual-chats-kids/)
 - [Microsoft Security blog (Microsoft's 'Summarize with AI' memory-poisoning finding (see PAA04))](https://www.microsoft.com/en-us/security/blog/2026/02/10/ai-recommendation-poisoning/)
 - [Kroger AI assistant ads (Modern Retail) (No confirmed case of undisclosed sponsored placement by an AI shopping agent)](https://www.modernretail.co/technology/krogers-ai-shopping-assistant-has-ads-at-launch/)
+- [OtterlyAI ChatGPT Ads study, 2026 (ChatGPT Ads commercial-query saturation audits and Checchia v. OpenAI tracking pixel suit)](https://otterly.ai/blog/chatgpt-ads-study/)
+- [OpenClassActions, Checchia v. OpenAI, Oct 2026 (ChatGPT Ads commercial-query saturation audits and Checchia v. OpenAI tracking pixel suit)](https://openclassactions.com/lawsuits/privacy/openai-chatgpt-ads-pixel-tracking-class-action-lawsuit.php)
 ### PAA10: Loss of Personal Control and Continuity
 
 - [BetterClaw: OpenClaw security risks 2026 (secondary; cites Censys exposure counts)](https://www.betterclaw.io/blog/openclaw-security-2026)
@@ -143,3 +162,5 @@ Scenarios with no matching public case yet:
 - PAA09: No confirmed case of undisclosed sponsored placement by an AI shopping agent.
 - PAA10: No documented case of a suspended agent account stranding a person's obligations or records.
 - Cross-cutting: agent-mediated scam rates are unmeasured; current evidence is demonstrations, bank warnings, and vendor telemetry.
+- [Secure.com analysis, 2026 (Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends)](https://www.secure.com/blog/cybersecurity/google-bans-openclaw-users-a-warning-shot-for-the-agentic-ai-era)
+- [Grith analysis, 2026 (Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends)](https://grith.ai/blog/openclaw-banned-what-it-means)

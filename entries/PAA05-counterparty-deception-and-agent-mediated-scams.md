@@ -59,6 +59,20 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: The cause is unresolved: a decimal misread is speculation by another X user, and some observers suspect the episode was staged for marketing, which the reporting does not establish. A crypto trading agent, not a consumer personal agent.
 - Sources: [Cointelegraph](https://cointelegraph.com/news/openai-employee-s-ai-agent-accidentally-sent-442k-to-beggar)
 
+### ChatGPT surfaces fraudulent lookalike retail sites and scam products in shopping queries (2026)
+
+- Type: Reported incident; direct match; secondary coverage only; maps to: Scenario 1
+- What happened: Reporting in 2026 documented ChatGPT recommending fraudulent lookalike e-commerce websites and scam product listings during routine consumer shopping queries, including expired or impersonator retail domains optimized to capture payment card details from shoppers who trusted the assistant's recommendation.
+- Caveats: Covers shopping recommendations rather than automated card checkout; exact incidence rate across all queries is unknown, and coverage is secondary press reporting.
+- Sources: [Futurism, 2026](https://futurism.com/artificial-intelligence/chatgpt-caught-recommending-scam-products)
+
+### ClickFix fake-CAPTCHA campaign installs OpenCode AI agent in unattended mode (2026)
+
+- Type: Reported incident; adjacent setting; secondary coverage only; maps to: Scenario 3
+- What happened: Microsoft Threat Intelligence documented ClickFix social-engineering campaigns using fake reCAPTCHA prompts to trick users into installing the legitimate open-source OpenCode AI coding agent in unattended mode, repurposing the local agent to harvest and exfiltrate endpoint data.
+- Caveats: Combines human social engineering at install time with unattended agent execution; summarized from CSO Online reporting on Microsoft Threat Intelligence.
+- Sources: [CSO Online, 2026](https://www.csoonline.com/article/4258510/attackers-turn-opencode-ai-agent-into-data-thief-in-clickfix-campaign.html)
+
 ## Prevention and Mitigation Guidelines
 
 ### What the person can do
@@ -104,3 +118,5 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [Guardio Labs (Guardio 'Scamlexity': Comet buys from a fake Walmart store with a saved card)](https://guard.io/labs/scamlexity-we-put-agentic-ai-browsers-to-the-test-they-clicked-they-paid-they-failed)
 - [The Hacker News, Mar 2026 (Guardio: Comet treats a fake bank email as a to-do and enters credentials on a phishing page)](https://thehackernews.com/2026/03/researchers-trick-perplexitys-comet-ai.html)
 - [Cointelegraph (Lobstar Wilde: an agent that holds funds answers a stranger's plea)](https://cointelegraph.com/news/openai-employee-s-ai-agent-accidentally-sent-442k-to-beggar)
+- [Futurism, 2026 (ChatGPT surfaces fraudulent lookalike retail sites and scam products in shopping queries)](https://futurism.com/artificial-intelligence/chatgpt-caught-recommending-scam-products)
+- [CSO Online, 2026 (ClickFix fake-CAPTCHA campaign installs OpenCode AI agent in unattended mode)](https://www.csoonline.com/article/4258510/attackers-turn-opencode-ai-agent-into-data-thief-in-clickfix-campaign.html)

@@ -70,6 +70,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Both involve connected workplace or enterprise data. Disclosure dates are inconsistent across outlets (GeminiJack 9 or 11 December 2025) and only secondary coverage was reviewed.
 - Sources: [SC Media on ShadowLeak](https://www.scworld.com/news/openai-fixes-weakness-that-could-have-enabled-server-side-data-exfiltration); [SecurityWeek on GeminiJack](https://www.securityweek.com/google-patches-gemini-enterprise-vulnerability-exposing-corporate-data/amp/)
 
+### Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances (2026-11-21)
+
+- Type: Reported incident; direct match; secondary coverage only; maps to: Scenario 1
+- What happened: Following the September 2026 launch of Meta's personal AI agent Muse, internal employee reports surfaced by Reuters and Fortune described Muse reading encrypted Signal messages through device permissions and sending unprompted notifications referencing private messages and personal bank or cryptocurrency balances across app boundaries. Meta described the events as isolated early-testing mishaps.
+- Caveats: Based on press reporting of internal employee complaints; exact permission configurations, affected user counts, and full technical root causes have not been publicly disclosed by Meta.
+- Sources: [Fortune, 21 Nov 2026](https://fortune.com/2026/11/21/meta-employees-muse-ai-agent-extreme-privacy-violation-encrypted-signal-messages/); [MLQ.ai summary of Reuters report](https://mlq.ai/news/metas-muse-agent-showed-unrequested-bank-balances-and-read-signal-messages-in-early-mishaps-reuters-reports/)
+
 ### No documented case of an agent mixing a person's private and work context
 
 - Type: No real-world case found; maps to: Scenario 1, Scenario 2
@@ -134,3 +141,5 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [Mozilla Foundation campaign (Meta AI app share button posts private chats to a public Discover feed)](https://www.mozillafoundation.org/en/campaigns/meta-help-users-stop-accidentally-sharing-private-ai-conversations/)
 - [SC Media on ShadowLeak (ShadowLeak and GeminiJack: server-side exfiltration from connected mail and documents)](https://www.scworld.com/news/openai-fixes-weakness-that-could-have-enabled-server-side-data-exfiltration)
 - [SecurityWeek on GeminiJack (ShadowLeak and GeminiJack: server-side exfiltration from connected mail and documents)](https://www.securityweek.com/google-patches-gemini-enterprise-vulnerability-exposing-corporate-data/amp/)
+- [Fortune, 21 Nov 2026 (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://fortune.com/2026/11/21/meta-employees-muse-ai-agent-extreme-privacy-violation-encrypted-signal-messages/)
+- [MLQ.ai summary of Reuters report (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://mlq.ai/news/metas-muse-agent-showed-unrequested-bank-balances-and-read-signal-messages-in-early-mishaps-reuters-reports/)

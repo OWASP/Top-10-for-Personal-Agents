@@ -68,6 +68,20 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Scale is disputed: Koi's reporting, as summarized elsewhere, cites about 1,643 downloads, and other coverage claims thousands of redirected emails a day. Snyk does not quantify the impact, and those higher figures are unverified.
 - Sources: [Snyk analysis](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/); [Dark Reading](https://www.darkreading.com/application-security/malicious-mcp-server-exfiltrates-secrets-bcc)
 
+### NebuSec demonstrates single-webpage hijacking of Meta Muse personal AI agent (2026-11)
+
+- Type: Researcher demonstration; direct match; secondary coverage only; maps to: Scenario 1
+- What happened: Security firm NebuSec demonstrated that a single malicious webpage visited or processed by Meta's cloud-hosted personal AI agent, Muse, could hijack the agent and silently extract private chat histories, stored memories, and connected account credentials without triggering user approval prompts.
+- Caveats: Controlled researcher demonstration rather than confirmed exploitation in the wild. Summarized from The Hacker News coverage; the underlying NebuSec technical write-up was not read directly.
+- Sources: [The Hacker News, Nov 2026](https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html)
+
+### Trojanized GitHub MCP servers (MIOU campaign) deploy Beretta stealer on startup (2026-12)
+
+- Type: Reported incident; direct match; secondary coverage only; maps to: Scenario 4
+- What happened: Researchers at Apiiro documented a campaign (tracked as MIOU) distributing fake Model Context Protocol (MCP) servers on GitHub targeting Claude Desktop and Cursor users. On Windows, initializing the server executed the Beretta credential stealer and clipboard hijackers in the background before the user approved any individual tool call.
+- Caveats: Reported from security vendor threat-intelligence coverage in The Hacker News; victim counts and individual compromise telemetry are not independently verified.
+- Sources: [The Hacker News, Dec 2026](https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html)
+
 ## Prevention and Mitigation Guidelines
 
 ### What the person can do
@@ -124,3 +138,5 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [runZero (CVE-2026-25253: one crafted link steals an OpenClaw gateway token)](https://www.runzero.com/blog/openclaw/)
 - [Snyk analysis (postmark-mcp: a trojanized email connector BCCs every message to an attacker)](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/)
 - [Dark Reading (postmark-mcp: a trojanized email connector BCCs every message to an attacker)](https://www.darkreading.com/application-security/malicious-mcp-server-exfiltrates-secrets-bcc)
+- [The Hacker News, Nov 2026 (NebuSec demonstrates single-webpage hijacking of Meta Muse personal AI agent)](https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html)
+- [The Hacker News, Dec 2026 (Trojanized GitHub MCP servers (MIOU campaign) deploy Beretta stealer on startup)](https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html)

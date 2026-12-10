@@ -75,6 +75,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: See the PAA04 entry for details and caveats.
 - Sources: [Microsoft Security blog](https://www.microsoft.com/en-us/security/blog/2026/02/10/ai-recommendation-poisoning/)
 
+### ChatGPT Ads commercial-query saturation audits and Checchia v. OpenAI tracking pixel suit (2026-10)
+
+- Type: Allegation (unproven); supporting evidence; secondary coverage only; maps to: Scenario 1
+- What happened: Following OpenAI's rollout of ChatGPT Ads, independent audits (including OtterlyAI) found sponsored ad units appearing alongside 76% to over 90% of commercial shopping answers, often promoting competing brands that differed from the organically recommended options. In October 2026, a proposed class action (Checchia v. OpenAI, N.D. Cal.) alleged that OpenAI's ChatGPT Ads Measurement Pixel tracked users' page views, cart additions, and purchases across third-party websites without consent.
+- Caveats: ChatGPT Ads are labeled ad units rather than undisclosed organic placement, so the gap for confirmed undisclosed sponsored ranking remains open; Checchia v. OpenAI consists of unproven lawsuit allegations.
+- Sources: [OtterlyAI ChatGPT Ads study, 2026](https://otterly.ai/blog/chatgpt-ads-study/); [OpenClassActions, Checchia v. OpenAI, Oct 2026](https://openclassactions.com/lawsuits/privacy/openai-chatgpt-ads-pixel-tracking-class-action-lawsuit.php)
+
 ### No confirmed case of undisclosed sponsored placement by an AI shopping agent
 
 - Type: No real-world case found; maps to: Scenario 1
@@ -135,3 +142,5 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [Global News (Reuters: Meta's internal chatbot rules allowed 'romantic or sensual' chats with children)](https://globalnews.ca/news/11334384/meta-ai-bots-sensual-chats-kids/)
 - [Microsoft Security blog (Microsoft's 'Summarize with AI' memory-poisoning finding (see PAA04))](https://www.microsoft.com/en-us/security/blog/2026/02/10/ai-recommendation-poisoning/)
 - [Kroger AI assistant ads (Modern Retail) (No confirmed case of undisclosed sponsored placement by an AI shopping agent)](https://www.modernretail.co/technology/krogers-ai-shopping-assistant-has-ads-at-launch/)
+- [OtterlyAI ChatGPT Ads study, 2026 (ChatGPT Ads commercial-query saturation audits and Checchia v. OpenAI tracking pixel suit)](https://otterly.ai/blog/chatgpt-ads-study/)
+- [OpenClassActions, Checchia v. OpenAI, Oct 2026 (ChatGPT Ads commercial-query saturation audits and Checchia v. OpenAI tracking pixel suit)](https://openclassactions.com/lawsuits/privacy/openai-chatgpt-ads-pixel-tracking-class-action-lawsuit.php)

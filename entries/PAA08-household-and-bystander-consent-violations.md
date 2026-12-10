@@ -71,6 +71,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Same single first-person account; see PAA07.
 - Sources: [The engineer's post](https://chrisboyd.me/blog/openclaw-meltdown/)
 
+### Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry (2026-10)
+
+- Type: Allegation (unproven); direct match; secondary coverage only; maps to: Scenario 4
+- What happened: Following the February 2026 disclosures on contractor review of Meta Ray-Ban footage, amended federal class actions explicitly added classes of unconsenting bystanders whose faces, voices, and private moments were recorded without notice or opt-out. In October 2026, U.S. Senators Ron Wyden and Edward Markey opened a Senate inquiry, Texas Attorney General Ken Paxton launched a state privacy investigation, and Meta rolled out updates to remotely disable cameras on glasses with tampered recording LEDs.
+- Caveats: Civil class-action claims and regulatory inquiries remain unproven allegations; Meta maintains that captured media stays local unless shared or processed via AI requests and that hardware LEDs indicate recording.
+- Sources: [Texas Attorney General press release, 2026](https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-launches-investigation-meta-glasses-protect-texans-privacy-unlawful); [Law Commentary, Oct 2026](https://www.lawcommentary.com/articles/meta-smart-glasses-senate-investigation-intimate-images); [Wolf Popper litigation overview](https://www.wolfpopper.com/cases-investigations/meta-platforms-meta-ai-glasses-consumer-litigation)
+
 ### No documented case of a shared assistant revealing one household member's location to another
 
 - Type: No real-world case found; maps to: Scenario 1
@@ -132,3 +139,6 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [John Koetsier (I-XRAY: Harvard students pair Meta Ray-Ban glasses with face search to identify strangers)](https://johnkoetsier.com/metas-ray-ban-smart-glasses-used-to-instantly-dox-strangers-in-public-thanks-to-ai-and-facial-recognition/)
 - [Johns Hopkins space security blog (I-XRAY: Harvard students pair Meta Ray-Ban glasses with face search to identify strangers)](https://spacesecurity.wse.jhu.edu/2024/10/05/smart-glasses-leads-to-real-time-doxxing)
 - [The engineer's post (The OpenClaw message storm also hit a spouse who never agreed to the agent)](https://chrisboyd.me/blog/openclaw-meltdown/)
+- [Texas Attorney General press release, 2026 (Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry)](https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-launches-investigation-meta-glasses-protect-texans-privacy-unlawful)
+- [Law Commentary, Oct 2026 (Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry)](https://www.lawcommentary.com/articles/meta-smart-glasses-senate-investigation-intimate-images)
+- [Wolf Popper litigation overview (Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry)](https://www.wolfpopper.com/cases-investigations/meta-platforms-meta-ai-glasses-consumer-litigation)
