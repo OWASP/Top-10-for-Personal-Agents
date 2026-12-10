@@ -82,6 +82,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: ChatGPT Ads are labeled ad units rather than undisclosed organic placement, so the gap for confirmed undisclosed sponsored ranking remains open; Checchia v. OpenAI consists of unproven lawsuit allegations.
 - Sources: [OtterlyAI ChatGPT Ads study, 2026](https://otterly.ai/blog/chatgpt-ads-study/); [OpenClassActions, Checchia v. OpenAI, Oct 2026](https://openclassactions.com/lawsuits/privacy/openai-chatgpt-ads-pixel-tracking-class-action-lawsuit.php)
 
+### Phia AI shopping assistant opens hidden background tabs for affiliate cookie-stuffing (2026)
+
+- Type: Reported incident; direct match; secondary coverage only; maps to: Scenario 1
+- What happened: An investigation by Bloomberg, Capital One Shopping, and researcher Ben Edelman found that the Phia AI shopping assistant browser extension programmatically opened hidden background tabs during checkout to inject its own affiliate links, overriding existing referrals without disclosing the action to shoppers. Phia attributed the behavior to a software bug and patched it; affiliate network Impact.com suspended the company.
+- Caveats: Involves covert affiliate-link injection at checkout rather than undisclosed paid product ranking inside chat answers, so the gap for confirmed undisclosed sponsored ranking remains noted; demonstrates real-world hidden commercial incentives in AI shopping tools.
+- Sources: [The Impression, 2026](https://theimpression.com/phias-affiliate-fraud-scandal-raises-questions-for-ai-shopping-agents/)
+
 ### No confirmed case of undisclosed sponsored placement by an AI shopping agent
 
 - Type: No real-world case found; maps to: Scenario 1
@@ -144,3 +151,4 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [Kroger AI assistant ads (Modern Retail) (No confirmed case of undisclosed sponsored placement by an AI shopping agent)](https://www.modernretail.co/technology/krogers-ai-shopping-assistant-has-ads-at-launch/)
 - [OtterlyAI ChatGPT Ads study, 2026 (ChatGPT Ads commercial-query saturation audits and Checchia v. OpenAI tracking pixel suit)](https://otterly.ai/blog/chatgpt-ads-study/)
 - [OpenClassActions, Checchia v. OpenAI, Oct 2026 (ChatGPT Ads commercial-query saturation audits and Checchia v. OpenAI tracking pixel suit)](https://openclassactions.com/lawsuits/privacy/openai-chatgpt-ads-pixel-tracking-class-action-lawsuit.php)
+- [The Impression, 2026 (Phia AI shopping assistant opens hidden background tabs for affiliate cookie-stuffing)](https://theimpression.com/phias-affiliate-fraud-scandal-raises-questions-for-ai-shopping-agents/)

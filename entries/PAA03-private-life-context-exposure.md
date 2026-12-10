@@ -77,6 +77,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Based on press reporting of internal employee complaints; exact permission configurations, affected user counts, and full technical root causes have not been publicly disclosed by Meta.
 - Sources: [Fortune, 21 Nov 2026](https://fortune.com/2026/11/21/meta-employees-muse-ai-agent-extreme-privacy-violation-encrypted-signal-messages/); [MLQ.ai summary of Reuters report](https://mlq.ai/news/metas-muse-agent-showed-unrequested-bank-balances-and-read-signal-messages-in-early-mishaps-reuters-reports/)
 
+### Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails (2026-02)
+
+- Type: Reported incident; adjacent setting; secondary coverage only; maps to: Scenario 3
+- What happened: Microsoft confirmed a server-side bug (tracked as service incident CW1226324, first flagged by users in January 2026 and patched in February 2026) that caused Microsoft 365 Copilot Chat to process and summarize emails marked with confidential sensitivity labels in Sent Items and Drafts folders, bypassing configured Data Loss Prevention (DLP) policies across live tenants.
+- Caveats: An enterprise productivity-suite defect rather than an external prompt-injection exploit, but it moves Copilot confidential-email boundary failure from researcher demonstration (EchoLeak) to a confirmed production incident.
+- Sources: [BleepingComputer, 2026](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/); [TechInformed, 2026](https://techinformed.com/copilot-chat-bug-summarized-labeled-emails-despite-dlp-rules/)
+
 ### No documented case of an agent mixing a person's private and work context
 
 - Type: No real-world case found; maps to: Scenario 1, Scenario 2
@@ -143,3 +150,5 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [SecurityWeek on GeminiJack (ShadowLeak and GeminiJack: server-side exfiltration from connected mail and documents)](https://www.securityweek.com/google-patches-gemini-enterprise-vulnerability-exposing-corporate-data/amp/)
 - [Fortune, 21 Nov 2026 (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://fortune.com/2026/11/21/meta-employees-muse-ai-agent-extreme-privacy-violation-encrypted-signal-messages/)
 - [MLQ.ai summary of Reuters report (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://mlq.ai/news/metas-muse-agent-showed-unrequested-bank-balances-and-read-signal-messages-in-early-mishaps-reuters-reports/)
+- [BleepingComputer, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/)
+- [TechInformed, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://techinformed.com/copilot-chat-bug-summarized-labeled-emails-despite-dlp-rules/)

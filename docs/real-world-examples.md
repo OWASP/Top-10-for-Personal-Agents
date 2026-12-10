@@ -22,6 +22,7 @@ One row per example used in `entries/`. `read` is primary when the source page w
 | PAA03 | 2025-06-12 | Reported incident | Meta AI app share button posts private chats to a public Discover feed | secondary |
 | PAA03 | 2025 | Researcher demonstration | ShadowLeak and GeminiJack: server-side exfiltration from connected mail and documents | secondary |
 | PAA03 | 2026-11-21 | Reported incident | Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances | secondary |
+| PAA03 | 2026-02 | Reported incident | Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails | secondary |
 | PAA03 | - | No real-world case found | No documented case of an agent mixing a person's private and work context | n/a |
 | PAA04 | 2024-05-22 | Researcher demonstration | ChatGPT memory written and deleted through untrusted content | primary |
 | PAA04 | 2025-02 | Researcher demonstration | Gemini memory planted by a poisoned document, triggered later by ordinary words | secondary |
@@ -36,6 +37,7 @@ One row per example used in `entries/`. `read` is primary when the source page w
 | PAA05 | 2026-02-22 | Reported incident | Lobstar Wilde: an agent that holds funds answers a stranger's plea | primary |
 | PAA05 | 2026 | Reported incident | ChatGPT surfaces fraudulent lookalike retail sites and scam products in shopping queries | secondary |
 | PAA05 | 2026 | Reported incident | ClickFix fake-CAPTCHA campaign installs OpenCode AI agent in unattended mode | secondary |
+| PAA05 | 2026-04-24 | Reported incident | In-the-wild indirect prompt injection campaigns seeded across public web pages | secondary |
 | PAA06 | 2025-02 | Reported incident | OpenAI Operator buys eggs a columnist only asked it to find | primary |
 | PAA06 | 2025-06-27 | Reported incident | Project Vend: an agent running a small shop gives discounts under pressure and sells below cost | primary |
 | PAA06 | 2026-02-22 | Reported incident | Lobstar Wilde sends about $442,000 of tokens in a single transaction | primary |
@@ -52,6 +54,7 @@ One row per example used in `entries/`. `read` is primary when the source page w
 | PAA08 | 2024-10 | Researcher demonstration | I-XRAY: Harvard students pair Meta Ray-Ban glasses with face search to identify strangers | secondary |
 | PAA08 | 2026-01 | Reported incident | The OpenClaw message storm also hit a spouse who never agreed to the agent | primary |
 | PAA08 | 2026-10 | Allegation (unproven) | Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry | secondary |
+| PAA08 | 2026-06 | Reported incident | Meta ships dormant 'NameTag' facial recognition pipeline in Meta AI glasses app before removal | secondary |
 | PAA08 | - | No real-world case found | No documented case of a shared assistant revealing one household member's location to another | n/a |
 | PAA09 | 2025-04-29 | Reported incident | OpenAI rolls back a sycophantic GPT-4o update | primary |
 | PAA09 | 2025-01-28 | Allegation (unproven) | FTC complaint alleges Replika pushes paid upgrades at emotionally charged moments | primary |
@@ -60,6 +63,7 @@ One row per example used in `entries/`. `read` is primary when the source page w
 | PAA09 | 2025-08-14 | Reported incident | Reuters: Meta's internal chatbot rules allowed 'romantic or sensual' chats with children | secondary |
 | PAA09 | 2026-02-10 | Reported incident | Microsoft's 'Summarize with AI' memory-poisoning finding (see PAA04) | secondary |
 | PAA09 | 2026-10 | Allegation (unproven) | ChatGPT Ads commercial-query saturation audits and Checchia v. OpenAI tracking pixel suit | secondary |
+| PAA09 | 2026 | Reported incident | Phia AI shopping assistant opens hidden background tabs for affiliate cookie-stuffing | secondary |
 | PAA09 | - | No real-world case found | No confirmed case of undisclosed sponsored placement by an AI shopping agent | n/a |
 | PAA10 | 2026-02-23 | Reported incident | Stop commands ignored; the agent stopped only when the host machine was shut down | secondary |
 | PAA10 | 2025-02-28 | Reported incident | Humane AI Pin cloud shutdown leaves devices with minimal function | secondary |

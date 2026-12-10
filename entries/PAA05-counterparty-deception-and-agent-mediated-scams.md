@@ -73,6 +73,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Combines human social engineering at install time with unattended agent execution; summarized from CSO Online reporting on Microsoft Threat Intelligence.
 - Sources: [CSO Online, 2026](https://www.csoonline.com/article/4258510/attackers-turn-opencode-ai-agent-into-data-thief-in-clickfix-campaign.html)
 
+### In-the-wild indirect prompt injection campaigns seeded across public web pages (2026-04-24)
+
+- Type: Reported incident; direct match; secondary coverage only; maps to: Scenario 3
+- What happened: Empirical threat-intelligence analyses published in April 2026 (including Cloud Security Alliance research and Help Net Security coverage) documented active in-the-wild indirect prompt injection payloads embedded in non-rendered HTML, metadata, and public web pages targeting AI browsers and agents for credential theft, recommendation manipulation, and unauthorized actions.
+- Caveats: Telemetry confirms active seeding of indirect prompt injection payloads across the public web, moving the threat class beyond laboratory demonstrations (such as Scamlexity and PromptFix); individual consumer loss totals are not publicly itemized.
+- Sources: [Help Net Security, 24 Apr 2026](https://www.helpnetsecurity.com/2026/04/24/indirect-prompt-injection-in-the-wild/); [CSA research note, 2026](https://labs.cloudsecurityalliance.org/research/csa-research-note-indirect-prompt-injection-in-the-wild-2026/)
+
 ## Prevention and Mitigation Guidelines
 
 ### What the person can do
@@ -120,3 +127,5 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [Cointelegraph (Lobstar Wilde: an agent that holds funds answers a stranger's plea)](https://cointelegraph.com/news/openai-employee-s-ai-agent-accidentally-sent-442k-to-beggar)
 - [Futurism, 2026 (ChatGPT surfaces fraudulent lookalike retail sites and scam products in shopping queries)](https://futurism.com/artificial-intelligence/chatgpt-caught-recommending-scam-products)
 - [CSO Online, 2026 (ClickFix fake-CAPTCHA campaign installs OpenCode AI agent in unattended mode)](https://www.csoonline.com/article/4258510/attackers-turn-opencode-ai-agent-into-data-thief-in-clickfix-campaign.html)
+- [Help Net Security, 24 Apr 2026 (In-the-wild indirect prompt injection campaigns seeded across public web pages)](https://www.helpnetsecurity.com/2026/04/24/indirect-prompt-injection-in-the-wild/)
+- [CSA research note, 2026 (In-the-wild indirect prompt injection campaigns seeded across public web pages)](https://labs.cloudsecurityalliance.org/research/csa-research-note-indirect-prompt-injection-in-the-wild-2026/)

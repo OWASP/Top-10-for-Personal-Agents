@@ -78,6 +78,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Civil class-action claims and regulatory inquiries remain unproven allegations; Meta maintains that captured media stays local unless shared or processed via AI requests and that hardware LEDs indicate recording.
 - Sources: [Texas Attorney General press release, 2026](https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-launches-investigation-meta-glasses-protect-texans-privacy-unlawful); [Law Commentary, Oct 2026](https://www.lawcommentary.com/articles/meta-smart-glasses-senate-investigation-intimate-images); [Wolf Popper litigation overview](https://www.wolfpopper.com/cases-investigations/meta-platforms-meta-ai-glasses-consumer-litigation)
 
+### Meta ships dormant 'NameTag' facial recognition pipeline in Meta AI glasses app before removal (2026-06)
+
+- Type: Reported incident; direct match; secondary coverage only; maps to: Scenario 5
+- What happened: Following earlier leaks of an internal Meta Ray-Ban facial recognition project ('NameTag'), researchers in June 2026 discovered a dormant three-stage facial recognition pipeline already shipped inside the Meta AI companion app distributed to over 50 million smartphones. After public exposure and an open letter from the ACLU, EFF, EPIC, and over 70 privacy organizations, Meta removed the facial recognition libraries in an emergency update and stated the code was exploratory.
+- Caveats: Meta stated the feature was never enabled for consumers and was designed for local processing; however, shipping functional biometric faceprint code in a mainstream smart glasses app moves bystander face identification beyond academic demonstrations (I-XRAY).
+- Sources: [Biometric Update, 2026](https://www.biometricupdate.com/202604/meta-urged-to-halt-facial-recognition-glasses-rollout-disclose-law-enforcement-ties); [ACLU coalition statement, 2026](https://www.aclum.org/press-releases/aclu-and-75-organizations-sound-alarm-on-metas-plan-to-add-facial-recognition-technology-to-ray-ban-and-oakley-eyeglasses/)
+
 ### No documented case of a shared assistant revealing one household member's location to another
 
 - Type: No real-world case found; maps to: Scenario 1
@@ -142,3 +149,5 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [Texas Attorney General press release, 2026 (Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry)](https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-launches-investigation-meta-glasses-protect-texans-privacy-unlawful)
 - [Law Commentary, Oct 2026 (Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry)](https://www.lawcommentary.com/articles/meta-smart-glasses-senate-investigation-intimate-images)
 - [Wolf Popper litigation overview (Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry)](https://www.wolfpopper.com/cases-investigations/meta-platforms-meta-ai-glasses-consumer-litigation)
+- [Biometric Update, 2026 (Meta ships dormant 'NameTag' facial recognition pipeline in Meta AI glasses app before removal)](https://www.biometricupdate.com/202604/meta-urged-to-halt-facial-recognition-glasses-rollout-disclose-law-enforcement-ties)
+- [ACLU coalition statement, 2026 (Meta ships dormant 'NameTag' facial recognition pipeline in Meta AI glasses app before removal)](https://www.aclum.org/press-releases/aclu-and-75-organizations-sound-alarm-on-metas-plan-to-add-facial-recognition-technology-to-ray-ban-and-oakley-eyeglasses/)

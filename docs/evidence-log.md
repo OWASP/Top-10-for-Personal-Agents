@@ -50,6 +50,8 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [SecurityWeek on GeminiJack (ShadowLeak and GeminiJack: server-side exfiltration from connected mail and documents)](https://www.securityweek.com/google-patches-gemini-enterprise-vulnerability-exposing-corporate-data/amp/)
 - [Fortune, 21 Nov 2026 (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://fortune.com/2026/11/21/meta-employees-muse-ai-agent-extreme-privacy-violation-encrypted-signal-messages/)
 - [MLQ.ai summary of Reuters report (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://mlq.ai/news/metas-muse-agent-showed-unrequested-bank-balances-and-read-signal-messages-in-early-mishaps-reuters-reports/)
+- [BleepingComputer, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/)
+- [TechInformed, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://techinformed.com/copilot-chat-bug-summarized-labeled-emails-despite-dlp-rules/)
 ### PAA04: Personal Memory and Preference Corruption
 
 - [MemSecBench: memory poisoning from persistence to repair](https://arxiv.org/pdf/2607.27080)
@@ -76,6 +78,8 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [Cointelegraph (Lobstar Wilde: an agent that holds funds answers a stranger's plea)](https://cointelegraph.com/news/openai-employee-s-ai-agent-accidentally-sent-442k-to-beggar)
 - [Futurism, 2026 (ChatGPT surfaces fraudulent lookalike retail sites and scam products in shopping queries)](https://futurism.com/artificial-intelligence/chatgpt-caught-recommending-scam-products)
 - [CSO Online, 2026 (ClickFix fake-CAPTCHA campaign installs OpenCode AI agent in unattended mode)](https://www.csoonline.com/article/4258510/attackers-turn-opencode-ai-agent-into-data-thief-in-clickfix-campaign.html)
+- [Help Net Security, 24 Apr 2026 (In-the-wild indirect prompt injection campaigns seeded across public web pages)](https://www.helpnetsecurity.com/2026/04/24/indirect-prompt-injection-in-the-wild/)
+- [CSA research note, 2026 (In-the-wild indirect prompt injection campaigns seeded across public web pages)](https://labs.cloudsecurityalliance.org/research/csa-research-note-indirect-prompt-injection-in-the-wild-2026/)
 ### PAA06: Unauthorized Spending and Personal Commitments
 
 - [Beyond the Mandate: security analysis of the Agent Payments Protocol (AP2)](https://arxiv.org/pdf/2608.23858)
@@ -121,6 +125,8 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [Texas Attorney General press release, 2026 (Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry)](https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-launches-investigation-meta-glasses-protect-texans-privacy-unlawful)
 - [Law Commentary, Oct 2026 (Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry)](https://www.lawcommentary.com/articles/meta-smart-glasses-senate-investigation-intimate-images)
 - [Wolf Popper litigation overview (Meta Ray-Ban smart glasses bystander class actions, Texas AG probe, and U.S. Senate inquiry)](https://www.wolfpopper.com/cases-investigations/meta-platforms-meta-ai-glasses-consumer-litigation)
+- [Biometric Update, 2026 (Meta ships dormant 'NameTag' facial recognition pipeline in Meta AI glasses app before removal)](https://www.biometricupdate.com/202604/meta-urged-to-halt-facial-recognition-glasses-rollout-disclose-law-enforcement-ties)
+- [ACLU coalition statement, 2026 (Meta ships dormant 'NameTag' facial recognition pipeline in Meta AI glasses app before removal)](https://www.aclum.org/press-releases/aclu-and-75-organizations-sound-alarm-on-metas-plan-to-add-facial-recognition-technology-to-ray-ban-and-oakley-eyeglasses/)
 ### PAA09: Manipulation of Personal Choice
 
 - [Suffolk JHBL: FTC 6(b) inquiry into AI companions](https://sites.suffolk.edu/jhbl/2025/11/24/ai-companions-emotional-dependency-and-the-law-ftcs-next-frontier/)
@@ -139,6 +145,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [Kroger AI assistant ads (Modern Retail) (No confirmed case of undisclosed sponsored placement by an AI shopping agent)](https://www.modernretail.co/technology/krogers-ai-shopping-assistant-has-ads-at-launch/)
 - [OtterlyAI ChatGPT Ads study, 2026 (ChatGPT Ads commercial-query saturation audits and Checchia v. OpenAI tracking pixel suit)](https://otterly.ai/blog/chatgpt-ads-study/)
 - [OpenClassActions, Checchia v. OpenAI, Oct 2026 (ChatGPT Ads commercial-query saturation audits and Checchia v. OpenAI tracking pixel suit)](https://openclassactions.com/lawsuits/privacy/openai-chatgpt-ads-pixel-tracking-class-action-lawsuit.php)
+- [The Impression, 2026 (Phia AI shopping assistant opens hidden background tabs for affiliate cookie-stuffing)](https://theimpression.com/phias-affiliate-fraud-scandal-raises-questions-for-ai-shopping-agents/)
 ### PAA10: Loss of Personal Control and Continuity
 
 - [BetterClaw: OpenClaw security risks 2026 (secondary; cites Censys exposure counts)](https://www.betterclaw.io/blog/openclaw-security-2026)
