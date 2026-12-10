@@ -777,37 +777,53 @@ function selectMission(idx) {
   sync3DScene();
 }
 
-// --- 3D Three.js Arena ---
+// --- 3D Three.js Studio Arena with Crisp Projected HTML Labels ---
 let scene, camera, renderer, controls;
-let coreMesh, coreRing, shieldMesh, shockRing;
+let coreMesh, coreRing, coreRing2, shieldGroup, shieldDome, shieldRingA, shieldRingB, shockRing;
 const nodeMeshes = [];
 const nodePositions = [];
+const labelItems = []; // { el, anchor: THREE.Vector3, nodeIdx }
 let packetGroup;
 let activePackets = [];
 let webglReady = false;
 
-function makeLabelSprite(text, hexColor) {
-  const c = document.createElement('canvas');
-  c.width = 360;
-  c.height = 76;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
-  ctx.strokeStyle = '#' + hexColor.toString(16).padStart(6, '0');
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.roundRect(6, 6, c.width - 12, c.height - 12, 16);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = '#f8fafc';
-  ctx.font = '700 22px system-ui, -apple-system, Segoe UI, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(text, c.width / 2, c.height / 2);
-  const tex = new THREE.CanvasTexture(c);
-  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
-  const sp = new THREE.Sprite(mat);
-  sp.scale.set(2.55, 0.54, 1);
-  return sp;
+function createDomLabel(text, hexColor, isCore, nodeIdx) {
+  const layer = document.getElementById('lbl-layer');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = isCore ? 'node-lbl core' : 'node-lbl';
+  const cssHex = '#' + hexColor.toString(16).padStart(6, '0');
+  btn.style.setProperty('--nc', cssHex);
+  btn.innerHTML = `<span class="ndot" style="background:${cssHex}"></span><span>${esc(text)}</span>`;
+  if (!isCore) {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetMission = MISSIONS.findIndex((m) => m.dstNode === nodeIdx || m.srcNode === nodeIdx);
+      if (targetMission >= 0) selectMission(targetMission);
+    });
+  }
+  layer.appendChild(btn);
+  return btn;
+}
+
+function updateDomLabels() {
+  const host = document.getElementById('canvas-host');
+  const w = host.clientWidth;
+  const h = host.clientHeight;
+  if (!w || !h) return;
+  const v = new THREE.Vector3();
+  labelItems.forEach((item) => {
+    v.copy(item.anchor);
+    v.project(camera);
+    const visible = v.z < 1;
+    item.el.style.display = visible ? 'inline-flex' : 'none';
+    if (visible) {
+      const x = (v.x * 0.5 + 0.5) * w;
+      const y = (-v.y * 0.5 + 0.5) * h;
+      item.el.style.left = `${x.toFixed(1)}px`;
+      item.el.style.top = `${y.toFixed(1)}px`;
+    }
+  });
 }
 
 function init3D() {
@@ -815,96 +831,159 @@ function init3D() {
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   } catch {
-    host.innerHTML = `<div style="padding:36px;color:#cbd5e1;text-align:center">3D WebGL view unavailable on this device. Use the interactive controls and mission tabs to study all 10 PAA risks, code examples, and guard implementations.</div>`;
+    host.innerHTML = `<div style="padding:36px;color:#334155;text-align:center">3D WebGL view unavailable on this device. Use the mission tabs to study all 10 PAA risks, vulnerable code, and guard examples.</div>`;
     return;
   }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(host.clientWidth || 640, host.clientHeight || 420);
-  renderer.setClearColor(0x070c18, 1);
-  host.appendChild(renderer.domElement);
+  renderer.setSize(host.clientWidth || 640, host.clientHeight || 440);
+  renderer.setClearColor(0xf8fafc, 1);
+  host.insertBefore(renderer.domElement, host.firstChild);
 
   scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x070c18, 0.038);
+  scene.fog = new THREE.Fog(0xf8fafc, 16, 32);
 
-  camera = new THREE.PerspectiveCamera(44, (host.clientWidth || 640) / (host.clientHeight || 420), 0.1, 100);
-  camera.position.set(0, 5.4, 10.6);
+  camera = new THREE.PerspectiveCamera(40, (host.clientWidth || 640) / (host.clientHeight || 440), 0.1, 100);
+  const isMobileView = (host.clientWidth || window.innerWidth) < 600;
+  camera.position.set(0, isMobileView ? 8.6 : 7.0, isMobileView ? 15.2 : 12.6);
 
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
-  controls.minDistance = 6.2;
-  controls.maxDistance = 17;
-  controls.maxPolarAngle = Math.PI * 0.48;
+  controls.minDistance = 6.8;
+  controls.maxDistance = 18;
+  controls.maxPolarAngle = Math.PI * 0.46;
 
-  // Lights
-  scene.add(new THREE.AmbientLight(0x94a3b8, 1.3));
-  const keyLight = new THREE.DirectionalLight(0x93c5fd, 1.8);
-  keyLight.position.set(6, 10, 8);
+  // Clean studio lighting
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.35));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
+  keyLight.position.set(7, 12, 9);
   scene.add(keyLight);
-  const rimLight = new THREE.PointLight(0x6366f1, 2.2, 24);
-  rimLight.position.set(-6, 4, -6);
-  scene.add(rimLight);
+  const fillLight = new THREE.DirectionalLight(0xbfdbfe, 0.65);
+  fillLight.position.set(-8, 6, -6);
+  scene.add(fillLight);
 
-  // Subtle floor grid
-  const grid = new THREE.GridHelper(22, 22, 0x1e3a8a, 0x111c33);
-  grid.position.y = -1.6;
+  // Clean architectural studio floor grid
+  const grid = new THREE.GridHelper(24, 24, 0xcbd5e1, 0xe2e8f0);
+  grid.position.y = -0.85;
   scene.add(grid);
 
-  // Central Personal AI Agent Core
-  const coreGeo = new THREE.IcosahedronGeometry(1.05, 1);
+  // Subtle concentric ring on floor
+  const floorRing = new THREE.Mesh(
+    new THREE.RingGeometry(4.58, 4.72, 72),
+    new THREE.MeshBasicMaterial({ color: 0xcbd5e1, side: THREE.DoubleSide })
+  );
+  floorRing.rotation.x = -Math.PI / 2;
+  floorRing.position.y = -0.83;
+  scene.add(floorRing);
+
+  // Central Personal AI Agent Core Pedestal + Glossy Sphere
+  const basePed = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.18, 1.35, 0.36, 36),
+    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4, metalness: 0.1 })
+  );
+  basePed.position.y = -0.66;
+  scene.add(basePed);
+
+  const coreGeo = new THREE.IcosahedronGeometry(0.92, 2);
   const coreMat = new THREE.MeshStandardMaterial({
-    color: 0x3b82f6,
+    color: 0x2563eb,
     emissive: 0x1d4ed8,
-    emissiveIntensity: 0.65,
-    roughness: 0.25,
-    metalness: 0.4,
-    flatShading: true,
+    emissiveIntensity: 0.2,
+    roughness: 0.22,
+    metalness: 0.28,
   });
   coreMesh = new THREE.Mesh(coreGeo, coreMat);
+  coreMesh.position.y = 0.38;
   scene.add(coreMesh);
 
-  const ringGeo = new THREE.TorusGeometry(1.55, 0.035, 12, 64);
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.6 });
-  coreRing = new THREE.Mesh(ringGeo, ringMat);
+  coreRing = new THREE.Mesh(
+    new THREE.TorusGeometry(1.38, 0.032, 16, 72),
+    new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.3, metalness: 0.2 })
+  );
+  coreRing.position.y = 0.38;
   coreRing.rotation.x = Math.PI / 2.2;
   scene.add(coreRing);
 
-  const coreLabel = makeLabelSprite('Personal AI Agent Core', 0x3b82f6);
-  coreLabel.position.set(0, 1.75, 0);
-  scene.add(coreLabel);
+  coreRing2 = new THREE.Mesh(
+    new THREE.TorusGeometry(1.52, 0.02, 12, 72),
+    new THREE.MeshBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.7 })
+  );
+  coreRing2.position.y = 0.38;
+  coreRing2.rotation.x = -Math.PI / 2.8;
+  coreRing2.rotation.y = Math.PI / 4;
+  scene.add(coreRing2);
 
-  // paa10-guard Shield Dome
-  const shieldGeo = new THREE.IcosahedronGeometry(2.1, 2);
-  const shieldMat = new THREE.MeshBasicMaterial({
-    color: 0x22c55e,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.0,
+  // Crisp Retina HTML label for Core positioned cleanly below pedestal with zero overlap
+  labelItems.push({
+    el: createDomLabel('Personal AI Agent Core', 0x2563eb, true, -1),
+    anchor: new THREE.Vector3(0, -1.25, 0.4),
+    nodeIdx: -1,
   });
-  shieldMesh = new THREE.Mesh(shieldGeo, shieldMat);
-  scene.add(shieldMesh);
+
+  // Sleek Architectural paa10-guard Shield Dome (smooth glass + 2 clean rings, no messy wireframe)
+  shieldGroup = new THREE.Group();
+  shieldGroup.position.y = 0.38;
+  shieldDome = new THREE.Mesh(
+    new THREE.SphereGeometry(2.05, 40, 28),
+    new THREE.MeshStandardMaterial({
+      color: 0x16a34a,
+      emissive: 0x15803d,
+      emissiveIntensity: 0.15,
+      roughness: 0.15,
+      metalness: 0.1,
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false,
+    })
+  );
+  shieldGroup.add(shieldDome);
+
+  shieldRingA = new THREE.Mesh(
+    new THREE.TorusGeometry(2.07, 0.035, 16, 72),
+    new THREE.MeshBasicMaterial({ color: 0x16a34a, transparent: true, opacity: 0.0 })
+  );
+  shieldRingA.rotation.x = Math.PI / 2;
+  shieldGroup.add(shieldRingA);
+
+  shieldRingB = new THREE.Mesh(
+    new THREE.TorusGeometry(2.07, 0.025, 12, 72),
+    new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.0 })
+  );
+  shieldRingB.rotation.x = Math.PI / 3;
+  shieldGroup.add(shieldRingB);
+  scene.add(shieldGroup);
 
   // Interception shockwave ring
-  const shockGeo = new THREE.RingGeometry(0.15, 0.35, 32);
-  const shockMat = new THREE.MeshBasicMaterial({ color: 0x4ade80, side: THREE.DoubleSide, transparent: true, opacity: 0 });
-  shockRing = new THREE.Mesh(shockGeo, shockMat);
+  shockRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.18, 0.36, 36),
+    new THREE.MeshBasicMaterial({ color: 0x16a34a, side: THREE.DoubleSide, transparent: true, opacity: 0 })
+  );
   scene.add(shockRing);
 
-  // 6 Surrounding Boundary Satellites
+  // 6 Surrounding Architectural Boundary Satellites
   const radius = 4.65;
   NODES.forEach((n, i) => {
-    const pos = new THREE.Vector3(Math.cos(n.angle) * radius, 0, Math.sin(n.angle) * radius);
+    const pos = new THREE.Vector3(Math.cos(n.angle) * radius, 0.22, Math.sin(n.angle) * radius);
     nodePositions.push(pos);
 
+    // Hexagonal plinth pedestal
+    const plinth = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.64, 0.74, 0.32, 6),
+      new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45, metalness: 0.08 })
+    );
+    plinth.position.set(pos.x, -0.68, pos.z);
+    scene.add(plinth);
+
+    // Glossy color-coded geometric emblem
     const mesh = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.62, 0),
+      new THREE.OctahedronGeometry(0.54, 0),
       new THREE.MeshStandardMaterial({
         color: n.color,
         emissive: n.color,
-        emissiveIntensity: 0.35,
-        roughness: 0.3,
-        metalness: 0.35,
+        emissiveIntensity: 0.14,
+        roughness: 0.25,
+        metalness: 0.25,
       })
     );
     mesh.position.copy(pos);
@@ -912,15 +991,18 @@ function init3D() {
     scene.add(mesh);
     nodeMeshes.push(mesh);
 
-    const label = makeLabelSprite(n.label, n.color);
-    label.position.set(pos.x, 1.15, pos.z);
-    scene.add(label);
+    // Crisp Retina HTML label cleanly above each node
+    labelItems.push({
+      el: createDomLabel(n.label, n.color, false, i),
+      anchor: new THREE.Vector3(pos.x, 1.32, pos.z),
+      nodeIdx: i,
+    });
 
-    // Connector line to center
-    const pts = [new THREE.Vector3(0, 0, 0), pos];
+    // Architectural spoke connector line
+    const pts = [new THREE.Vector3(0, -0.6, 0), new THREE.Vector3(pos.x, -0.6, pos.z)];
     const line = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(pts),
-      new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.55 })
+      new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.65 })
     );
     scene.add(line);
   });
@@ -928,7 +1010,7 @@ function init3D() {
   packetGroup = new THREE.Group();
   scene.add(packetGroup);
 
-  // Click raycasting on 3D nodes
+  // Click raycasting on 3D meshes
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   renderer.domElement.addEventListener('pointerup', (e) => {
@@ -944,12 +1026,12 @@ function init3D() {
     }
   });
 
-  // Resize observer
   const ro = new ResizeObserver(() => {
     if (!host.clientWidth || !host.clientHeight) return;
     camera.aspect = host.clientWidth / host.clientHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(host.clientWidth, host.clientHeight);
+    updateDomLabels();
   });
   ro.observe(host);
 
@@ -962,37 +1044,47 @@ function sync3DScene() {
   if (!webglReady) return;
   const m = MISSIONS[currentIdx];
 
-  // Clear old packets
   while (packetGroup.children.length) packetGroup.remove(packetGroup.children[0]);
   activePackets = [];
 
-  // Highlight active boundary nodes
   nodeMeshes.forEach((mesh, idx) => {
     const isTarget = idx === m.dstNode || idx === m.srcNode;
-    mesh.material.emissiveIntensity = isTarget ? 0.95 : 0.22;
+    mesh.material.emissiveIntensity = isTarget ? 0.45 : 0.08;
     mesh.scale.setScalar(isTarget ? 1.18 : 0.92);
   });
 
-  // Create 3 animated packets along curve: srcNode -> Core -> dstNode
+  labelItems.forEach((item) => {
+    if (item.nodeIdx >= 0) {
+      const isTarget = item.nodeIdx === m.dstNode || item.nodeIdx === m.srcNode;
+      item.el.classList.toggle('active', isTarget);
+    }
+  });
+
   const p0 = nodePositions[m.srcNode].clone();
-  const pMid = new THREE.Vector3(0, 0.55, 0);
+  const pMid = new THREE.Vector3(0, 0.65, 0);
   const p2 = m.dstNode === m.srcNode
     ? nodePositions[(m.srcNode + 1) % NODES.length].clone().multiplyScalar(0.15).add(p0.clone().multiplyScalar(0.85))
     : nodePositions[m.dstNode].clone();
 
   const curve = new THREE.QuadraticBezierCurve3(p0, pMid, p2);
-  const tubeGeo = new THREE.TubeGeometry(curve, 36, 0.045, 8, false);
-  const tubeMat = new THREE.MeshBasicMaterial({
-    color: mode === 'guard' ? 0x22c55e : 0xef4444,
+  const tubeGeo = new THREE.TubeGeometry(curve, 40, 0.055, 12, false);
+  const tubeMat = new THREE.MeshStandardMaterial({
+    color: mode === 'guard' ? 0x16a34a : 0xdc2626,
+    roughness: 0.35,
     transparent: true,
-    opacity: 0.65,
+    opacity: 0.8,
   });
   packetGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
 
   for (let i = 0; i < 3; i++) {
     const pkt = new THREE.Mesh(
-      new THREE.SphereGeometry(0.19, 16, 16),
-      new THREE.MeshBasicMaterial({ color: mode === 'guard' ? 0x4ade80 : 0xf87171 })
+      new THREE.SphereGeometry(0.2, 20, 20),
+      new THREE.MeshStandardMaterial({
+        color: mode === 'guard' ? 0x16a34a : 0xdc2626,
+        emissive: mode === 'guard' ? 0x15803d : 0xb91c1c,
+        emissiveIntensity: 0.35,
+        roughness: 0.2,
+      })
     );
     packetGroup.add(pkt);
     activePackets.push({ mesh: pkt, curve, t: i / 3 });
@@ -1004,32 +1096,34 @@ function animate() {
   requestAnimationFrame(animate);
   clockT += 0.014;
 
-  coreMesh.rotation.y += 0.008;
-  coreMesh.rotation.x += 0.004;
-  coreRing.rotation.z -= 0.012;
+  coreMesh.rotation.y += 0.007;
+  coreRing.rotation.z -= 0.01;
+  coreRing2.rotation.z += 0.008;
 
   nodeMeshes.forEach((mesh, i) => {
     mesh.rotation.y += 0.01;
-    mesh.position.y = Math.sin(clockT * 1.4 + i) * 0.14;
+    mesh.position.y = 0.22 + Math.sin(clockT * 1.4 + i) * 0.1;
   });
 
-  // Smoothly animate shield dome visibility
-  const targetOpacity = mode === 'guard' ? 0.42 : 0.0;
-  shieldMesh.material.opacity += (targetOpacity - shieldMesh.material.opacity) * 0.08;
-  shieldMesh.rotation.y -= 0.005;
+  // Smoothly animate sleek glass shield dome & rings
+  const targetDomeOp = mode === 'guard' ? 0.16 : 0.0;
+  const targetRingOp = mode === 'guard' ? 0.78 : 0.0;
+  shieldDome.material.opacity += (targetDomeOp - shieldDome.material.opacity) * 0.08;
+  shieldRingA.material.opacity += (targetRingOp - shieldRingA.material.opacity) * 0.08;
+  shieldRingB.material.opacity += (targetRingOp * 0.75 - shieldRingB.material.opacity) * 0.08;
+  shieldRingA.rotation.z += 0.008;
+  shieldRingB.rotation.y -= 0.01;
 
-  // Move packets
   activePackets.forEach((p) => {
     p.t = (p.t + 0.0075) % 1;
     if (mode === 'guard' && p.t > 0.42) {
-      // Intercepted at the guard shield!
       const pos = p.curve.getPoint(0.42);
       p.mesh.position.copy(pos);
       const fade = Math.max(0, 1 - (p.t - 0.42) * 3.5);
       p.mesh.scale.setScalar(0.3 + fade);
       shockRing.position.copy(pos);
       shockRing.lookAt(camera.position);
-      shockRing.scale.setScalar(1 + (p.t - 0.42) * 4.5);
+      shockRing.scale.setScalar(1 + (p.t - 0.42) * 4.2);
       shockRing.material.opacity = fade * 0.85;
     } else {
       const pos = p.curve.getPoint(p.t);
@@ -1041,6 +1135,7 @@ function animate() {
 
   controls.update();
   renderer.render(scene, camera);
+  updateDomLabels();
 }
 
 // --- Event Bindings ---
@@ -1065,7 +1160,9 @@ document.getElementById('btn-sim-guard').addEventListener('click', () => {
 
 document.getElementById('btn-reset-cam').addEventListener('click', () => {
   if (!webglReady) return;
-  camera.position.set(0, 5.4, 10.6);
+  const host = document.getElementById('canvas-host');
+  const isMobileView = (host.clientWidth || window.innerWidth) < 600;
+  camera.position.set(0, isMobileView ? 8.6 : 7.0, isMobileView ? 15.2 : 12.6);
   controls.target.set(0, 0, 0);
   controls.update();
 });
