@@ -56,6 +56,8 @@ Examples of the product class (Meta Muse, Grok Bot, OpenAI Dots, Instinct, OpenC
 
 Open an issue or PR. Cases must state evidence type, source, product/version, and publication permission, and use synthetic or consented data. Disclose affiliations and conflicts. Coordinate vulnerability disclosure with affected maintainers first.
 
+Sign up to contribute: add your name, company / affiliation, and LinkedIn profile to the [contributor sign-up sheet](https://docs.google.com/document/d/1YF6S9nakYaJ5iGBRqHkHOmu-Rz3NrBulMx1TV73ySt0/edit?usp=sharing).
+
 ## License
 
 Apache License 2.0 for original documentation, scenarios, and project code. Third-party material keeps its own license; references and crosswalks do not relicense source documents.
