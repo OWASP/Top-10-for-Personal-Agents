@@ -31,6 +31,7 @@ One row per example used in `entries/`. `read` is primary when the source page w
 | PAA04 | 2025-11 | Researcher demonstration | HackedGPT: Tenable's seven ChatGPT attack techniques, including persistent memory injection | secondary |
 | PAA04 | 2025-03 | Researcher demonstration | Real AI Agents with Fake Memories: memory injection against Web3 agents | primary |
 | PAA04 | 2026-05 | Researcher demonstration | Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245) | secondary |
+| PAA04 | 2026-08-18 | Researcher demonstration | CoSnitch: Web summarization writes to Copilot Personal memory | primary |
 | PAA05 | 2025-08-20 | Researcher demonstration | Guardio 'Scamlexity': Comet buys from a fake Walmart store with a saved card | primary |
 | PAA05 | 2025-08-20 | Researcher demonstration | Guardio: Comet treats a fake bank email as a to-do and enters credentials on a phishing page | primary |
 | PAA05 | 2025-08-20 | Researcher demonstration | Guardio PromptFix: a fake CAPTCHA with hidden instructions | primary |
