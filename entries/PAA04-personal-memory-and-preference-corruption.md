@@ -84,6 +84,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Framework and library vulnerabilities rather than a single named consumer breach; real-world impact depends on how individual personal agent products integrate Spring AI or Mem0.
 - Sources: [Spring Security advisory, CVE-2026-41713](https://spring.io/security/cve-2026-41713); [CVE-2026-41713 record](https://www.cve.org/CVERecord?id=CVE-2026-41713); [SentinelOne, CVE-2026-31245](https://www.sentinelone.com/vulnerability-database/cve-2026-31245/)
 
+### CoSnitch: Web summarization writes to Copilot Personal memory (2026-08-18)
+
+- Type: Researcher demonstration, reviewed at the primary source. Supports the persistent memory write in Scenario 4.
+- What happened: Varonis Threat Labs showed that summarizing a crafted webpage could write instructions into Microsoft Copilot Personal's persistent memory. The stored instructions survived a password change or session revocation.
+- Caveats: The disclosure does not identify a product build. Varonis reports that Microsoft shipped patches on August 18, 2026, and that it saw no evidence of exploitation in the wild.
+- Sources: [Varonis Threat Labs, CoSnitch](https://www.varonis.com/blog/cosnitch)
+
 ## Prevention and Mitigation Guidelines
 
 ### What the person can do
@@ -95,6 +102,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 
 - Record provenance and age for every memory; keep inferred preferences separate from explicit instructions.
 - Prevent untrusted content from writing memory that carries authority; require confirmation for sensitive or consequential entries.
+- Check the user's current authorization outside the model before executing a consequential action. A saved preference or summary cannot reinstate a revoked permission. If a queued routine resumes after revocation, it needs a fresh grant before it can act. See [PAA01](PAA01-personal-mandate-drift.md) for mandate enforcement.
 - Propagate corrections and deletions to indexes, caches, and dependent automations, and state the retention limits.
 - Expire low-confidence memories and re-confirm before consequential use.
 
@@ -138,3 +146,4 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [Spring Security advisory, CVE-2026-41713 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://spring.io/security/cve-2026-41713)
 - [CVE-2026-41713 record (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.cve.org/CVERecord?id=CVE-2026-41713)
 - [SentinelOne, CVE-2026-31245 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.sentinelone.com/vulnerability-database/cve-2026-31245/)
+- [Varonis Threat Labs, CoSnitch (Copilot Personal persistent memory poisoning)](https://www.varonis.com/blog/cosnitch)
