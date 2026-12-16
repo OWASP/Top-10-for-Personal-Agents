@@ -77,6 +77,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 
 ### What the provider (agent service, integration, or connected account provider) must do
 
+- Keep the approved sending account, channel, and conversation or thread through queued sends and retries. If delivery to that route fails, ask before using another. OpenClaw fixed a fallback that could send a message for an unsupported Twitch direct-message target to the default channel. [OpenClaw 2026.11.1 messaging fixes](https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.11.1.md#messaging)
 - Separate drafting from sending; bind authority to the approved audience and purpose.
 - Label agent-originated messages distinctly from personal statements.
 - Require renewed approval when recipients or material claims change, unless covered by a specific standing instruction.

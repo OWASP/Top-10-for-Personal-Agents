@@ -101,6 +101,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 
 ### What the provider (agent service, integration, or connected account provider) must do
 
+- For camera glasses, obscure bystander faces on the device before uploading or sharing footage. Ask each person before revealing their face for a specific use. A CHI 2026 prototype demonstrated this for video and left audio privacy outside its scope. [Khawaja et al., CHI 2026 bystander privacy prototype](https://divyanshubhardwaj.com/publications/bystander-privacy-consent.pdf)
 - Define whose permission each use requires; separate household roles and scopes.
 - Minimize retention of non-operator data; offer notice and correction paths.
 - Do not present administrator-controlled sharing as private from that administrator; warn about risky recovery or notice paths in coercive-control settings.

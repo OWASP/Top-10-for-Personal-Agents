@@ -94,6 +94,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 
 ### What the provider (agent service, integration, or connected account provider) must do
 
+- Build the user's activity history from records produced by the service that enforces access. Show background attempts and their outcomes, including denied or expired requests. In a 2026 workplace deployment, NewCore recorded 31 unattended Grok Bot requests missing from the bot's history. The gateway held all 31, and none reached the connected data. [NewCore report on unattended Grok Bot requests](https://newcore.com/blog/grok-bot-unattended-agent-access)
 - Offer a visible stop that halts queued, delegated, and in-flight work, with status per item.
 - Distinguish pause, cancellation, revocation, deletion, and account closure; acknowledge receipt separately from completed enforcement.
 - Provide readable history, a connected-access inventory, and export of necessary records.

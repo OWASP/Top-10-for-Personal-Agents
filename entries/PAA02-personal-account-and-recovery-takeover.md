@@ -92,6 +92,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 
 ### What the provider (agent service, integration, or connected account provider) must do
 
+- Apply browser origin checks and rate limits to local gateway sign-ins. Require explicit owner approval for new device pairings. In the ClawJacked demonstration, an unrelated website gained operator access through a gateway that listened only on loopback. [Oasis Security's ClawJacked disclosure](https://www.oasis.security/blog/openclaw-vulnerability)
 - Keep secrets in a store the model cannot read; give the model handles, not values.
 - Require a protected, user-controlled flow for recovery changes and sensitive authentication; a message thread or agent identity is never sufficient.
 - Scope and time-limit authenticated sessions; separate agent browser profiles from the person's own profile.

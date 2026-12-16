@@ -105,6 +105,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 
 ### What the provider (agent service, integration, or connected account provider) must do
 
+- Keep sponsorship out of the follow-up questions the agent uses to learn preferences. Let users see and correct the criteria applied to the ranking. In a synthetic shopping study, one-sided questions shifted recommendations even though the ranking model did not know which product was sponsored. [Li's study on sponsored preference questions](https://arxiv.org/abs/2609.36614)
 - Disclose material incentives at the decision point; separate paid placement from the person's criteria.
 - Prohibit false urgency and deceptive relationship claims when seeking approval.
 - End solicitation after explicit refusal; keep cancellation and disconnection simple.
