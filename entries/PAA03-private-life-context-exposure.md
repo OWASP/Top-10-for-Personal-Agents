@@ -84,6 +84,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: An enterprise productivity-suite defect rather than an external prompt-injection exploit, but it moves Copilot confidential-email boundary failure from researcher demonstration (EchoLeak) to a confirmed production incident.
 - Sources: [BleepingComputer, 2026](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/); [TechInformed, 2026](https://techinformed.com/copilot-chat-bug-summarized-labeled-emails-despite-dlp-rules/)
 
+### NebuSec demonstrates disclosure through Meta Muse's browser (2026-11-20)
+
+- Type: Researcher demonstration, reviewed at the primary source. Supports the outbound disclosure in Scenario 3.
+- What happened: NebuSec triggered code execution while Muse processed a webpage for PDF export. The researchers used outbound requests that passed Muse's network checks to send private chats and stored memories to an external server without asking the user to approve the transfer.
+- Caveats: This was a controlled browser exploit. NebuSec says the reported flaws were patched before publication. The later access to credential storage is covered in the [PAA02 case record](PAA02-personal-account-and-recovery-takeover.md#nebusec-demonstrates-private-data-disclosure-and-access-to-meta-muse-credential-storage-2026-11-20).
+- Sources: [NebuSec's technical report](https://nebusec.ai/research/inside-meta-muse/)
+
 ### No documented case of an agent mixing a person's private and work context
 
 - Type: No real-world case found; maps to: Scenario 1, Scenario 2
@@ -104,6 +111,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Enforce context separation in retrieval, tool access, credentials, and outbound actions; profile labels alone are not isolation.
 - Apply source-level protection to sensitive inferences, not only source records.
 - Limit approved transfers to the approved content and audience; show the diff between what was approved and what is sent.
+- Apply outbound data rules to browser fetches, previews, and background requests. Check what data leaves and where it goes. A tool labeled read-only can still send data to an external destination.
 - Tie secondary use and retention to purpose with understandable controls.
 - Evaluate with contextual-integrity benchmarks, not only secret-string leakage tests.
 
@@ -152,3 +160,4 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [MLQ.ai summary of Reuters report (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://mlq.ai/news/metas-muse-agent-showed-unrequested-bank-balances-and-read-signal-messages-in-early-mishaps-reuters-reports/)
 - [BleepingComputer, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/)
 - [TechInformed, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://techinformed.com/copilot-chat-bug-summarized-labeled-emails-despite-dlp-rules/)
+- [NebuSec, 20 Nov 2026 (Meta Muse disclosure through browser traffic)](https://nebusec.ai/research/inside-meta-muse/)

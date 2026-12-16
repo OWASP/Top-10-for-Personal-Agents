@@ -14,7 +14,7 @@ One row per example used in `entries/`. `read` is primary when the source page w
 | PAA02 | 2026-02-01 | Reported incident | ClawHavoc: hundreds of malicious OpenClaw skills distributing an infostealer | secondary |
 | PAA02 | 2026-01 | Researcher demonstration | CVE-2026-25253: one crafted link steals an OpenClaw gateway token | secondary |
 | PAA02 | 2025-09-17 | Reported incident | postmark-mcp: a trojanized email connector BCCs every message to an attacker | primary |
-| PAA02 | 2026-11 | Researcher demonstration | NebuSec demonstrates single-webpage hijacking of Meta Muse personal AI agent | secondary |
+| PAA02, PAA03 | 2026-11-20 | Researcher demonstration | NebuSec demonstrates private data disclosure and access to Meta Muse credential storage | primary |
 | PAA02 | 2026-12 | Reported incident | Trojanized GitHub MCP servers (MIOU campaign) deploy Beretta stealer on startup | secondary |
 | PAA03 | 2025-06 | Researcher demonstration | EchoLeak: zero-click data exfiltration from Microsoft 365 Copilot | primary |
 | PAA03 | 2024-08-20 | Researcher demonstration | Slack AI can be tricked into leaking private-channel data | secondary |
