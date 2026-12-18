@@ -666,3 +666,25 @@ svg{max-width:100%!important;height:auto!important}
 .btn.primary,.btn.solid,a.btn[class*="primary"]{color:#fff!important}
 body h1 em,body h2 em,body h1 i{font-size:inherit!important}
 .flow svg,.diagram svg,figure svg{width:100%!important;max-width:100%!important;height:auto!important}
+
+/* Ken Dec 18 13:52 ET: main text larger than image text. Body 23px=17.25pt,
+   paragraphs 22px=16.5pt, smallest 19.5px=14.6pt; image labels render
+   9.9-11.6pt at 301px card width (>=9.5pt floor, below main text). */
+html{font-size:23px!important}
+body{font-size:23px!important;line-height:1.65!important}
+p,li,td,dd,dt,blockquote{font-size:22px!important;line-height:1.65!important}
+small,.pill,.eyebrow,.kicker,figcaption,footer,.stat span,.card .pid,th,.notice,.meta,.tag,.badge{font-size:19.5px!important;line-height:1.5!important}
+.card p{font-size:20.5px!important;line-height:1.55!important}
+span,b,strong,em,i,a,label,summary,sub,sup{font-size:19.5px!important}
+h1 span,h2 span,h3 span,body h1 em,body h2 em,body h1 i,body h1 a,body h2 a{font-size:inherit!important}
+nav a,header nav a,.brand{font-size:28px!important}
+.btn,button,.button{font-size:21px!important}
+input,select,textarea{font-size:21px!important}
+table{font-size:20.5px!important}
+.breadcrumb a,.crumb a,.lead-role,.code,code,pre,.crumbs,.crumbs a,.cap,.date,.legend2,.lg,.fact,.edit{font-size:19.5px!important}
+.content-art{max-width:880px}
+.about-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.about-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-3d)}
+.about-card h3{margin:0 0 8px}
+@media (max-width:1080px){.about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.about-grid{grid-template-columns:1fr}}
