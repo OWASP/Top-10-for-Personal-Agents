@@ -24,6 +24,7 @@ One row per example used in `entries/`. `read` is primary when the source page w
 | PAA03 | 2025 | Researcher demonstration | ShadowLeak and GeminiJack: server-side exfiltration from connected mail and documents | secondary |
 | PAA03 | 2026-11-21 | Reported incident | Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances | secondary |
 | PAA03 | 2026-02 | Reported incident | Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails | secondary |
+| PAA03 | 2025-10 | Researcher demonstration | Here Comes the AI Worm: a self-replicating prompt spreads between email assistants and leaks each person's emails | primary |
 | PAA03 | - | No real-world case found | No documented case of an agent mixing a person's private and work context | n/a |
 | PAA04 | 2024-05-22 | Researcher demonstration | ChatGPT memory written and deleted through untrusted content | primary |
 | PAA04 | 2025-02 | Researcher demonstration | Gemini memory planted by a poisoned document, triggered later by ordinary words | secondary |
@@ -33,6 +34,7 @@ One row per example used in `entries/`. `read` is primary when the source page w
 | PAA04 | 2025-03 | Researcher demonstration | Real AI Agents with Fake Memories: memory injection against Web3 agents | primary |
 | PAA04 | 2026-05 | Researcher demonstration | Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245) | secondary |
 | PAA04 | 2026-02-04 | Researcher demonstration | OpenClaw or OpenDoor: a scheduled task keeps attacker instructions in OpenClaw's SOUL.md | primary |
+| PAA04 | 2025-10 | Researcher demonstration | Here Comes the AI Worm: a self-replicating prompt spreads through email assistants' retrieval indexes | primary |
 | PAA05 | 2025-08-20 | Researcher demonstration | Guardio 'Scamlexity': Comet buys from a fake Walmart store with a saved card | primary |
 | PAA05 | 2025-08-20 | Researcher demonstration | Guardio: Comet treats a fake bank email as a to-do and enters credentials on a phishing page | primary |
 | PAA05 | 2025-08-20 | Researcher demonstration | Guardio PromptFix: a fake CAPTCHA with hidden instructions | primary |

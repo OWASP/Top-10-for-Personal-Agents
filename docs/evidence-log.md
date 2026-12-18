@@ -53,6 +53,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [MLQ.ai summary of Reuters report (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://mlq.ai/news/metas-muse-agent-showed-unrequested-bank-balances-and-read-signal-messages-in-early-mishaps-reuters-reports/)
 - [BleepingComputer, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/)
 - [TechInformed, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://techinformed.com/copilot-chat-bug-summarized-labeled-emails-despite-dlp-rules/)
+- [ACM CCS 2025 paper (Here Comes the AI Worm: a self-replicating prompt spreads between email assistants and leaks each person's emails)](https://doi.org/10.1145/3719027.3765196)
 ### PAA04: Personal Memory and Preference Corruption
 
 - [MemSecBench: memory poisoning from persistence to repair](https://arxiv.org/pdf/2607.27080)
@@ -71,6 +72,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [CVE-2026-41713 record (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.cve.org/CVERecord?id=CVE-2026-41713)
 - [SentinelOne, CVE-2026-31245 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.sentinelone.com/vulnerability-database/cve-2026-31245/)
 - [Zenity Labs, 4 Feb 2026 (OpenClaw or OpenDoor: a scheduled task keeps attacker instructions in OpenClaw's SOUL.md)](https://labs.zenity.io/post/openclaw-or-opendoor-indirect-prompt-injection-makes-openclaw-vulnerable-to-backdoors-and-much-more)
+- [ACM CCS 2025 paper (Here Comes the AI Worm: a self-replicating prompt spreads through email assistants' retrieval indexes)](https://doi.org/10.1145/3719027.3765196)
 ### PAA05: Counterparty Deception and Agent Mediated Scams
 
 - [Bitdefender: AI shopping agents, bank warnings on scams](https://www.bitdefender.com/en-us/blog/hotforsecurity/ai-agent-online-shopping-banks-scams-privacy)
