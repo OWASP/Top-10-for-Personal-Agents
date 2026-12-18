@@ -82,6 +82,21 @@
     </div>
   </article>
 </div>
+</div>
+<h3 class="lead-group-title" style="margin-top:34px">Founding Members</h3>
+<p class="sub" style="margin:0 0 16px">Everyone who signed up at launch joins as a founding member. New sign-ups are added from the contributor sheet.</p>
+<div class="lead-grid" id="founding-grid"></div>
+<script src="assets/founding-members.js"></script>
+<script>
+(function(){var g=document.getElementById('founding-grid');if(!g||!window.PAA10_FOUNDING_MEMBERS)return;
+var colors=['#C15F3C','#2563EB','#0E7490','#7C3AED','#B45309','#15803D','#BE185D','#0369A1','#A16207','#6D28D9','#0F766E','#9A3412'];
+window.PAA10_FOUNDING_MEMBERS.forEach(function(m,i){
+ var ini=m.name.split(' ').map(function(w){return w[0]}).slice(0,2).join('');
+ var av=m.photo?'<img class="lead-avatar" src="'+m.photo+'" alt="Portrait of '+m.name+'" width="112" height="112" loading="lazy">':'<div class="lead-avatar initials" style="background:'+colors[i%colors.length]+'" aria-hidden="true">'+ini+'</div>';
+ var email=m.email?'<a class="lead-link" href="mailto:'+m.email+'">Email</a>':'';
+ g.insertAdjacentHTML('beforeend','<article class="lead-card colead reveal">'+av+'<h3>'+m.name+'</h3><span class="lead-role">Founding Member</span><p class="lead-affil">'+m.company+'</p><p class="lead-focus">'+m.focus+'</p><div class="lead-links"><a class="lead-link" href="'+m.linkedin+'" target="_blank" rel="noopener" aria-label="'+m.name+' on LinkedIn">LinkedIn</a>'+email+'</div></article>');
+});})();
+</script>
 </div></section>
 
 <section id="signup" class="band"><div class="wrap">

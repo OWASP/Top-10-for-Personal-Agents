@@ -693,3 +693,5 @@ table{font-size:20.5px!important}
    global button padding (14px 26px on a 54px button). Restore it. */
 button.menu{padding:0!important;color:#1F1E1D!important;place-items:center}
 button.menu svg{width:30px!important;height:30px!important;max-width:none!important}
+
+.lead-avatar.initials{display:flex;align-items:center;justify-content:center;color:#fff;font-size:40px;font-weight:800;border-radius:50%;width:112px;height:112px;margin-bottom:12px}
