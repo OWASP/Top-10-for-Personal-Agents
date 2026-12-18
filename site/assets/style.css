@@ -688,3 +688,8 @@ table{font-size:20.5px!important}
 .about-card h3{margin:0 0 8px}
 @media (max-width:1080px){.about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.about-grid{grid-template-columns:1fr}}
+
+/* Dec 18 audit: mobile menu button icon was squeezed invisible by the
+   global button padding (14px 26px on a 54px button). Restore it. */
+button.menu{padding:0!important;color:#1F1E1D!important;place-items:center}
+button.menu svg{width:30px!important;height:30px!important;max-width:none!important}

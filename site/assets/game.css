@@ -281,3 +281,7 @@ nav a{font-size:28px!important}button,.btn{font-size:20px!important}
 
 /* Ken Dec 18 13:52: main text above image text, smallest >=19.5px */
 body{font-size:23px!important} p,li{font-size:22px!important}
+
+/* Dec 18 audit: same mobile menu icon fix as style.css */
+button.menu{padding:0!important;color:#1F1E1D!important;place-items:center}
+button.menu svg{width:30px!important;height:30px!important;max-width:none!important}
