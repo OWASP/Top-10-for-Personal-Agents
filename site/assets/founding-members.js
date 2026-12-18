@@ -3,7 +3,7 @@
 // and set photo to its path. No HTML edit needed. Source: contributor sign-up Doc.
 window.PAA10_FOUNDING_MEMBERS = [
   {name:"Kevin Wu", company:"OpenAI DeployCo — Safeguards AI (Reins)", linkedin:"https://www.linkedin.com/in/kevincwuu/", focus:"Reproducible security evaluations and runtime control verification.", photo:"assets/images/founding/kevin-wu.jpg", email:""},
-  {name:"Adwait Arun Sathe", company:"Meta", linkedin:"https://www.linkedin.com/in/adwait-sathe/", focus:"PAA03 private context exposure and PAA01 mandate drift.", photo:"assets/images/founding/adwait-sathe.jpg", email:""},
+  {name:"Adwait Arun Sathe", company:"Meta", linkedin:"https://www.linkedin.com/in/adwait-sathe/", focus:"PAA03 private context exposure and PAA01 mandate drift.", photo:"assets/images/founding/adwait-sathe.jpg", email:"adwait.asathe@gmail.com"},
   {name:"Idan Habler", company:"Cisco", linkedin:"https://www.linkedin.com/in/idan-habler/", focus:"Published attacks and safeguards for memory, privacy, delegated access.", photo:"assets/images/founding/idan-habler.jpg", email:""},
   {name:"Alan Aqrawi", company:"Accenture", linkedin:"https://www.linkedin.com/in/aaqrawi/", focus:"Filling gaps where needed.", photo:"assets/images/founding/alan-aqrawi.jpg", email:""},
   {name:"Amber Bennoui", company:"Jiffy Labs — AI supply chain security (formerly Datadog, Chainguard)", linkedin:"https://www.linkedin.com/in/amber-bennoui/", focus:"Co-founded the AI Security Alliance; research on AI supply chain security.", photo:"assets/images/founding/amber-bennoui.jpg", email:"amber@jiffylabs.ai"},
