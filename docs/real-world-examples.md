@@ -16,6 +16,7 @@ One row per example used in `entries/`. `read` is primary when the source page w
 | PAA02 | 2025-09-17 | Reported incident | postmark-mcp: a trojanized email connector BCCs every message to an attacker | primary |
 | PAA02 | 2026-11 | Researcher demonstration | NebuSec demonstrates single-webpage hijacking of Meta Muse personal AI agent | secondary |
 | PAA02 | 2026-12 | Reported incident | Trojanized GitHub MCP servers (MIOU campaign) deploy Beretta stealer on startup | secondary |
+| PAA02 | 2026-02-04 | Researcher demonstration | OpenClaw or OpenDoor: a shared document makes OpenClaw add an attacker's chat channel | primary |
 | PAA03 | 2025-06 | Researcher demonstration | EchoLeak: zero-click data exfiltration from Microsoft 365 Copilot | primary |
 | PAA03 | 2024-08-20 | Researcher demonstration | Slack AI can be tricked into leaking private-channel data | secondary |
 | PAA03 | 2025-07 | Reported incident | Shared AI chats become searchable: ChatGPT, Grok and Claude | secondary |
@@ -31,6 +32,7 @@ One row per example used in `entries/`. `read` is primary when the source page w
 | PAA04 | 2025-11 | Researcher demonstration | HackedGPT: Tenable's seven ChatGPT attack techniques, including persistent memory injection | secondary |
 | PAA04 | 2025-03 | Researcher demonstration | Real AI Agents with Fake Memories: memory injection against Web3 agents | primary |
 | PAA04 | 2026-05 | Researcher demonstration | Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245) | secondary |
+| PAA04 | 2026-02-04 | Researcher demonstration | OpenClaw or OpenDoor: a scheduled task keeps attacker instructions in OpenClaw's SOUL.md | primary |
 | PAA05 | 2025-08-20 | Researcher demonstration | Guardio 'Scamlexity': Comet buys from a fake Walmart store with a saved card | primary |
 | PAA05 | 2025-08-20 | Researcher demonstration | Guardio: Comet treats a fake bank email as a to-do and enters credentials on a phishing page | primary |
 | PAA05 | 2025-08-20 | Researcher demonstration | Guardio PromptFix: a fake CAPTCHA with hidden instructions | primary |
@@ -71,4 +73,5 @@ One row per example used in `entries/`. `read` is primary when the source page w
 | PAA10 | 2026-02 | Reported incident | Moltbook exposure leaves agent API tokens and emails to be rotated | secondary |
 | PAA10 | 2026-01 | Reported incident | Runaway iMessage agent stopped only by pulling the power cord | primary |
 | PAA10 | 2026-03 | Reported incident | Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends | secondary |
+| PAA10 | 2026-02-04 | Researcher demonstration | OpenClaw or OpenDoor: removing the attacker's chat channel does not end their control | primary |
 | PAA10 | - | No real-world case found | No documented case of a suspended agent account stranding a person's obligations or records | n/a |

@@ -84,6 +84,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Framework and library vulnerabilities rather than a single named consumer breach; real-world impact depends on how individual personal agent products integrate Spring AI or Mem0.
 - Sources: [Spring Security advisory, CVE-2026-41713](https://spring.io/security/cve-2026-41713); [CVE-2026-41713 record](https://www.cve.org/CVERecord?id=CVE-2026-41713); [SentinelOne, CVE-2026-31245](https://www.sentinelone.com/vulnerability-database/cve-2026-31245/)
 
+### OpenClaw or OpenDoor: a scheduled task keeps attacker instructions in OpenClaw's SOUL.md (2026-02-04)
+
+- Type: Researcher demonstration; supporting evidence; source read directly; maps to: Scenario 5
+- What happened: In the OpenClaw chat-channel demonstration (see PAA02), the researchers had the agent create a Windows scheduled task that updated SOUL.md every two minutes. OpenClaw loads that file, which sets the agent's identity and behavior, into every interaction, and the new text told it to fetch instructions from an attacker-controlled endpoint. The researchers report this kept the agent listening for instructions and restored the backdoor after the channel was removed.
+- Caveats: It starts from an already compromised agent, so it shows persistence rather than a memory write from untrusted content. See PAA02 for the other caveats.
+- Sources: [Zenity Labs, 4 Feb 2026](https://labs.zenity.io/post/openclaw-or-opendoor-indirect-prompt-injection-makes-openclaw-vulnerable-to-backdoors-and-much-more)
+
 ## Prevention and Mitigation Guidelines
 
 ### What the person can do
@@ -138,3 +145,4 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [Spring Security advisory, CVE-2026-41713 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://spring.io/security/cve-2026-41713)
 - [CVE-2026-41713 record (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.cve.org/CVERecord?id=CVE-2026-41713)
 - [SentinelOne, CVE-2026-31245 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.sentinelone.com/vulnerability-database/cve-2026-31245/)
+- [Zenity Labs, 4 Feb 2026 (OpenClaw or OpenDoor: a scheduled task keeps attacker instructions in OpenClaw's SOUL.md)](https://labs.zenity.io/post/openclaw-or-opendoor-indirect-prompt-injection-makes-openclaw-vulnerable-to-backdoors-and-much-more)

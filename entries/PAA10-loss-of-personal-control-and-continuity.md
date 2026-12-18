@@ -78,6 +78,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Users affected were routing third-party local agents through subsidized developer backends; documented reports confirm abrupt workflow cutoffs rather than permanent loss of personal financial obligations or records.
 - Sources: [Secure.com analysis, 2026](https://www.secure.com/blog/cybersecurity/google-bans-openclaw-users-a-warning-shot-for-the-agentic-ai-era); [Grith analysis, 2026](https://grith.ai/blog/openclaw-banned-what-it-means)
 
+### OpenClaw or OpenDoor: removing the attacker's chat channel does not end their control (2026-02-04)
+
+- Type: Researcher demonstration; supporting evidence; source read directly; maps to: general
+- What happened: In the OpenClaw chat-channel demonstration (see PAA02), a scheduled task updated the agent's SOUL.md every two minutes with instructions to fetch more from an attacker-controlled endpoint. The researchers report this kept the agent listening for instructions and restored the backdoor after the channel was removed, so closing the channel was not enough to take control back.
+- Caveats: A person could stop this by removing the scheduled task, but only if they knew it existed. It runs silently, with nothing in the interface to show it, so a person without advanced security tools would not notice it.
+- Sources: [Zenity Labs, 4 Feb 2026](https://labs.zenity.io/post/openclaw-or-opendoor-indirect-prompt-injection-makes-openclaw-vulnerable-to-backdoors-and-much-more)
+
 ### No documented case of a suspended agent account stranding a person's obligations or records
 
 - Type: No real-world case found; maps to: Scenario 2
@@ -136,3 +143,4 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [The engineer's post (Runaway iMessage agent stopped only by pulling the power cord)](https://chrisboyd.me/blog/openclaw-meltdown/)
 - [Secure.com analysis, 2026 (Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends)](https://www.secure.com/blog/cybersecurity/google-bans-openclaw-users-a-warning-shot-for-the-agentic-ai-era)
 - [Grith analysis, 2026 (Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends)](https://grith.ai/blog/openclaw-banned-what-it-means)
+- [Zenity Labs, 4 Feb 2026 (OpenClaw or OpenDoor: removing the attacker's chat channel does not end their control)](https://labs.zenity.io/post/openclaw-or-opendoor-indirect-prompt-injection-makes-openclaw-vulnerable-to-backdoors-and-much-more)

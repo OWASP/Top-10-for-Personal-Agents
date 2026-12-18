@@ -32,6 +32,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [Dark Reading (postmark-mcp: a trojanized email connector BCCs every message to an attacker)](https://www.darkreading.com/application-security/malicious-mcp-server-exfiltrates-secrets-bcc)
 - [The Hacker News, Nov 2026 (NebuSec demonstrates single-webpage hijacking of Meta Muse personal AI agent)](https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html)
 - [The Hacker News, Dec 2026 (Trojanized GitHub MCP servers (MIOU campaign) deploy Beretta stealer on startup)](https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html)
+- [Zenity Labs, 4 Feb 2026 (OpenClaw or OpenDoor: a shared document makes OpenClaw add an attacker's chat channel)](https://labs.zenity.io/post/openclaw-or-opendoor-indirect-prompt-injection-makes-openclaw-vulnerable-to-backdoors-and-much-more)
 ### PAA03: Private Life Context Exposure
 
 - [Agent CI Bench summary (secondary source)](https://aiweekly.co/alerts/agent-ci-bench-finds-most-frontier-agents-leak-private-data)
@@ -69,6 +70,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [Spring Security advisory, CVE-2026-41713 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://spring.io/security/cve-2026-41713)
 - [CVE-2026-41713 record (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.cve.org/CVERecord?id=CVE-2026-41713)
 - [SentinelOne, CVE-2026-31245 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.sentinelone.com/vulnerability-database/cve-2026-31245/)
+- [Zenity Labs, 4 Feb 2026 (OpenClaw or OpenDoor: a scheduled task keeps attacker instructions in OpenClaw's SOUL.md)](https://labs.zenity.io/post/openclaw-or-opendoor-indirect-prompt-injection-makes-openclaw-vulnerable-to-backdoors-and-much-more)
 ### PAA05: Counterparty Deception and Agent Mediated Scams
 
 - [Bitdefender: AI shopping agents, bank warnings on scams](https://www.bitdefender.com/en-us/blog/hotforsecurity/ai-agent-online-shopping-banks-scams-privacy)
@@ -170,4 +172,5 @@ Scenarios with no matching public case yet:
 - PAA10: No documented case of a suspended agent account stranding a person's obligations or records.
 - Cross-cutting: agent-mediated scam rates are unmeasured; current evidence is demonstrations, bank warnings, and vendor telemetry.
 - [Secure.com analysis, 2026 (Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends)](https://www.secure.com/blog/cybersecurity/google-bans-openclaw-users-a-warning-shot-for-the-agentic-ai-era)
+- [Zenity Labs, 4 Feb 2026 (OpenClaw or OpenDoor: removing the attacker's chat channel does not end their control)](https://labs.zenity.io/post/openclaw-or-opendoor-indirect-prompt-injection-makes-openclaw-vulnerable-to-backdoors-and-much-more)
 - [Grith analysis, 2026 (Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends)](https://grith.ai/blog/openclaw-banned-what-it-means)
