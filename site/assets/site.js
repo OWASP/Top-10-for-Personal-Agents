@@ -99,18 +99,18 @@
   function geo(f,t){
    var a=P[f],b=P[t],adj=Math.abs(idx[f]-idx[t])===1,sg;
    if(V){
-    if(adj){sg=b.y>a.y?1:-1;return line(a.x,a.y+sg*39,b.x,b.y-sg*36)}
-    return {x0:a.x+122,y0:a.y,x1:b.x+122,y1:b.y,cx:a.x+240,cy:(a.y+b.y)/2};
+    if(adj){sg=b.y>a.y?1:-1;return line(a.x,a.y+sg*42,b.x,b.y-sg*38)}
+    return {x0:a.x+128,y0:a.y,x1:b.x+128,y1:b.y,cx:a.x+228,cy:(a.y+b.y)/2};
    }
-   if(adj){sg=b.x>a.x?1:-1;return line(a.x+sg*92,a.y,b.x-sg*92,b.y)}
-   return {x0:a.x,y0:a.y-39,x1:b.x,y1:b.y-39,cx:(a.x+b.x)/2,cy:a.y-106};
+   if(adj){sg=b.x>a.x?1:-1;return line(a.x+sg*101,a.y,b.x-sg*101,b.y)}
+   return {x0:a.x,y0:a.y-46,x1:b.x,y1:b.y-46,cx:(a.x+b.x)/2,cy:a.y-92};
   }
   function layout(){
    V=fig.clientWidth<560;P={};nodes={};idx={};
    eg.textContent='';ng.textContent='';
-   svg.setAttribute('viewBox',V?'0 0 420 490':'0 0 960 270');
+   svg.setAttribute('viewBox',V?'0 0 400 430':'0 0 920 198');
    d.n.forEach(function(n){
-    var x=V?164:[130,364,598,832][n.s],y=V?66+n.s*116:132,w=V?242:174,h=V?62:74,dep=8;
+    var x=V?154:[114,344,574,804][n.s],y=V?58+n.s*102:108,w=V?254:198,h=V?74:88,dep=8;
     P[n.id]={x:x,y:y};idx[n.id]=n.s;
     var g=mk('g',{'class':'node '+n.k,transform:'translate('+x+','+y+')',filter:'url(#st-drop)'});
     /* 3D extruded bevel base */
@@ -122,14 +122,14 @@
     /* inner crisp specular rim */
     g.appendChild(mk('rect',{'class':'rim',x:-w/2+2,y:-h/2+2,width:w-4,height:h-4,rx:13}));
     /* glowing status dot + role label */
-    g.appendChild(mk('circle',{'class':'k',cx:-w/2+16,cy:-h/2+15,r:4}));
-    var rl=mk('text',{'class':'role',x:-w/2+26,y:-h/2+18});
+    g.appendChild(mk('circle',{'class':'k',cx:-w/2+16,cy:-h/2+19,r:5}));
+    var rl=mk('text',{'class':'role',x:-w/2+28,y:-h/2+24});
     rl.textContent=ROLE[n.k]||'NODE';
     g.appendChild(rl);
     var words=n.l.split(' '),l1=n.l,l2='';
-    if(!V&&n.l.length>15&&words.length>1){var k=Math.ceil(words.length/2);l1=words.slice(0,k).join(' ');l2=words.slice(k).join(' ')}
-    var t1=mk('text',{x:0,y:l2?5:12});t1.textContent=l1;g.appendChild(t1);
-    if(l2){var t2=mk('text',{x:0,y:23});t2.textContent=l2;g.appendChild(t2)}
+    if(!V&&n.l.length>13&&words.length>1){var k=Math.ceil(words.length/2);l1=words.slice(0,k).join(' ');l2=words.slice(k).join(' ')}
+    var t1=mk('text',{x:0,y:l2?8:17});t1.textContent=l1;g.appendChild(t1);
+    if(l2){var t2=mk('text',{x:0,y:29});t2.textContent=l2;g.appendChild(t2)}
     ng.appendChild(g);nodes[n.id]=g;
    });
    edges=d.s.map(function(s){
