@@ -15,4 +15,6 @@ window.PAA10_FOUNDING_MEMBERS = [
   {name:"Amogh Sunil", company:"Lyzr AI", linkedin:"https://www.linkedin.com/in/stealthwhiz/", focus:"Traces, evals, guardrails, and permission layer.", photo:"assets/images/founding/amogh-sunil.jpg", email:"stealthwhiz@gmail.com"},
   {name:"Swaleha Parveen", company:"AI Safety UAE", linkedin:"https://www.linkedin.com/in/swaleha/", focus:"LLM evaluations and guardrails.", photo:"assets/images/founding/swaleha-parveen.jpg", email:"swaleha.parveen.ae@gmail.com"},
   {name:"Elroi Luria", company:"Independent AI Security Architect & Researcher", linkedin:"https://www.linkedin.com/in/elroiluria/", focus:"Threat modeling, delegation, and authorization boundaries.", photo:"assets/images/founding/elroi-luria.jpg", email:"elroi.luria@gmail.com"},
+  {name:"Hammad Atta", company:"OWASP Agentic Skills Top 10 Co-Lead", linkedin:"https://www.linkedin.com/in/hammad-a-51048729/", focus:"Mapping against MAESTRO and OWASP frameworks.", photo:"assets/images/founding/hammad-atta.jpg", email:""},
+  {name:"Paolo Costanzo", company:"Independent AI Security Researcher (CoDe RTD)", linkedin:"https://www.linkedin.com/in/paolocostanzoit/", focus:"PAA01 mandate drift and MCP approval verification.", photo:"assets/images/founding/paolo-costanzo.jpg", email:"paolo.costanzo@owasp.org"},
 ];
