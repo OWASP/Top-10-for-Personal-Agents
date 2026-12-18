@@ -37,7 +37,7 @@
 
 /* Main 2-column Desktop Arena + Console */
 .arena-grid{
-  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:stretch;
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:stretch;
 }
 .stage-card{
   position:relative;display:flex;flex-direction:column;
@@ -217,7 +217,7 @@ pre.codebox{
 :root[data-theme=dark] .feedback.bad{background:#450a0a;color:#fecaca;border-color:#7f1d1d}
 
 /* Mitigation split */
-.mit-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.mit-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .mit-box{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-size:13.5px}
 .mit-box h4{margin:0 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
 .mit-box ul{margin:0;padding-left:1.15em}
@@ -236,16 +236,33 @@ pre.codebox{
   .console{min-height:auto}
 }
 @media (max-width:760px){
-  .game-shell{padding:14px 0 36px}
-  .hud{padding:12px 14px}
-  .missions{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-  .mbtn{flex:0 0 116px}
-  .stage-card{min-height:380px}
+  .game-shell{padding:12px 0 32px}
+  .hud{padding:12px 14px;gap:10px}
+  .hud-stats{width:100%;gap:8px}
+  .hstat{flex:1 1 auto;justify-content:center;padding:6px 10px}
+  .prog-wrap{flex:1 1 120px;width:auto}
+  .missions{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .missions::-webkit-scrollbar{display:none}
+  .mbtn{flex:0 0 112px;min-height:48px}
+  .stage-card{min-height:360px}
+  .stage-top{padding:10px 12px}
+  .stage-controls{width:100%}
+  .sctl{flex:1 1 auto;text-align:center;min-height:38px;padding:6px 10px;font-size:12px}
   #canvas-host{min-height:270px}
   .node-lbl{font-size:10.5px;padding:3px 8px;gap:5px}
   .node-lbl .ndot{width:7px;height:7px}
   .node-lbl.core{font-size:11px;padding:4px 9px}
+  .drilldown{left:10px;right:10px;bottom:10px;width:auto;max-height:70%}
+  .stage-legend{padding:8px 12px;font-size:11.5px}
+  .stage-caption{padding:10px 12px;font-size:13px}
+  .tabs{padding:8px 10px 0}
+  .tab{padding:9px 11px;font-size:12.5px;min-height:40px}
   .mit-split{grid-template-columns:1fr}
-  .tab-body{padding:16px}
-  .console-head{padding:14px 16px}
+  .tab-body{padding:14px}
+  .console-head{padding:14px}
+  .console-foot{padding:12px 14px;flex-direction:column;align-items:stretch}
+  .console-foot > div{display:flex;gap:8px}
+  .console-foot > div .btn{flex:1 1 0;min-height:42px}
+  .console-foot .btn{min-height:42px}
+  .qopt{min-height:44px}
 }
