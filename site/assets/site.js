@@ -1,11 +1,9 @@
 (function(){
  var r=document.documentElement;
- try{var t=localStorage.getItem('paa-theme');if(t)r.setAttribute('data-theme',t)}catch(e){}
+ r.setAttribute('data-theme','light');
+ try{localStorage.removeItem('paa-theme')}catch(e){}
  var b=document.getElementById('theme');
- if(b)b.addEventListener('click',function(){
-  var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
-  var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('paa-theme',n)}catch(e){}
- });
+ if(b){var li=b.closest('li');if(li)li.remove();else b.remove()}
  var m=document.getElementById('menu');
  var nav=document.querySelector('.nav');
  function closeMenu(){if(nav&&nav.classList.contains('open')){nav.classList.remove('open');if(m)m.setAttribute('aria-expanded','false')}}
@@ -64,7 +62,7 @@
   function glow(id,color,sd){
    var f=mk('filter',{id:id,x:'-40%',y:'-40%',width:'180%',height:'180%'});
    var b=mk('feGaussianBlur',{stdDeviation:sd,result:'blur'});
-   var fl=mk('feFlood',{'flood-color':color,'flood-opacity':'.78',result:'col'});
+   var fl=mk('feFlood',{'flood-color':color,'flood-opacity':'.38',result:'col'});
    var cp=mk('feComposite',{in:'col',in2:'blur',operator:'in',result:'g'});
    var mg=mk('feMerge',{});
    mg.appendChild(mk('feMergeNode',{in:'g'}));
@@ -73,20 +71,20 @@
    defs.appendChild(f);
   }
   var sh=mk('filter',{id:'st-drop',x:'-25%',y:'-25%',width:'150%',height:'180%'});
-  sh.appendChild(mk('feDropShadow',{dx:'0',dy:'14',stdDeviation:'10','flood-color':'#020617','flood-opacity':'.68'}));
+  sh.appendChild(mk('feDropShadow',{dx:'0',dy:'10',stdDeviation:'8','flood-color':'#0f172a','flood-opacity':'.14'}));
   defs.appendChild(sh);
 
-  lg('st-node-blue','0%','0%','0%','100%',[['0%','#2563eb',.95],['55%','#1d4ed8',.94],['100%','#172554',.98]]);
-  lg('st-node-accent','0%','0%','0%','100%',[['0%','#4f46e5',.95],['55%','#3730a3',.94],['100%','#1e1b4b',.98]]);
-  lg('st-node-slate','0%','0%','0%','100%',[['0%','#334155',.95],['55%','#1e293b',.95],['100%','#0f172a',.98]]);
-  lg('st-node-red','0%','0%','0%','100%',[['0%','#dc2626',.95],['55%','#991b1b',.95],['100%','#450a0a',.98]]);
-  lg('st-glass-shine','0%','0%','0%','100%',[['0%','#ffffff',.28],['48%','#ffffff',.05],['52%','#ffffff',0],['100%','#ffffff',0]]);
+  lg('st-node-blue','0%','0%','0%','100%',[['0%','#ffffff',1],['55%','#eff6ff',1],['100%','#dbeafe',1]]);
+  lg('st-node-accent','0%','0%','0%','100%',[['0%','#ffffff',1],['55%','#f5f3ff',1],['100%','#e0e7ff',1]]);
+  lg('st-node-slate','0%','0%','0%','100%',[['0%','#ffffff',1],['55%','#f8fafc',1],['100%','#e2e8f0',1]]);
+  lg('st-node-red','0%','0%','0%','100%',[['0%','#ffffff',1],['55%','#fef2f2',1],['100%','#fee2e2',1]]);
+  lg('st-glass-shine','0%','0%','0%','100%',[['0%','#ffffff',.78],['48%','#ffffff',.18],['52%','#ffffff',0],['100%','#ffffff',0]]);
   rg('st-orb-blue','32%','28%','70%',[['0%','#dbeafe'],['45%','#3b82f6'],['100%','#1d4ed8']]);
-  rg('st-orb-red','32%','28%','70%',[['0%','#fee2e2'],['45%','#ef4444'],['100%','#991b1b']]);
+  rg('st-orb-red','32%','28%','70%',[['0%','#fee2e2'],['45%','#ef4444'],['100%','#b91c1c']]);
   rg('st-orb-green','32%','28%','70%',[['0%','#dcfce7'],['45%','#22c55e'],['100%','#15803d']]);
-  glow('st-glow-blue','#60a5fa','4.5');
-  glow('st-glow-red','#f87171','5');
-  glow('st-glow-green','#4ade80','5');
+  glow('st-glow-blue','#3b82f6','4');
+  glow('st-glow-red','#ef4444','4.5');
+  glow('st-glow-green','#22c55e','4.5');
   svg.insertBefore(defs,svg.firstChild);
  }
  document.querySelectorAll('.story').forEach(function(fig){
