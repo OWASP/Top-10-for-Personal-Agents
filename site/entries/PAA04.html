@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PAA04 Personal Memory and Preference Corruption | OWASP Top 10 for Personal AI Agents</title><meta name="description" content="The agent&#x27;s retained account of the person&#x27;s preferences, relationships, constraints, or standing instructions becomes false, outdated, or attacker-control">
-<meta name="theme-color" content="#f4f6fb">
+<meta name="theme-color" content="#F0EEE6">
 <meta property="og:title" content="PAA04 Personal Memory and Preference Corruption | OWASP Top 10 for Personal AI Agents"><meta property="og:description" content="The agent&#x27;s retained account of the person&#x27;s preferences, relationships, constraints, or standing instructions becomes false, outdated, or attacker-control"><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E10%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="../assets/style.css?v=20261218d"></head>
+<link rel="stylesheet" href="../assets/style.css?v=20261218e"></head>
 <body style="--a:#A16207"><a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="top"><div class="wrap">
 <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">10</span><span>PAA10</span></a>
 <button class="theme menu" id="menu" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <ul><li><a href="../index.html">Home</a></li><li><a href="../leadership.html">Project Leads</a></li><li><a href="../game.html">3D Game</a></li><li><a href="../index.html#how">How it works</a></li><li><a href="../index.html#crosswalk">Crosswalk</a></li><li><a href="../index.html#evidence">Evidence</a></li><li><a href="../index.html#mitigation">Mitigation</a></li><li><a href="../index.html#contribute">Contribute</a></li><li><a href="https://github.com/OWASP/Top-10-for-Personal-Agents" rel="noopener">GitHub</a></li></ul>
 </div></header>
-<main id="main"><div class="ehead" data-n="04"><div class="wrap has-art"><div class="ehead-main"><div class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#top10">Top 10</a> / PAA04</div>
+<main id="main"><div class="ehead" data-n="04"><div class="wrap"><div class="ehead-main"><div class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#top10">Top 10</a> / PAA04</div>
 <span class="pid"><i style="width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 8px color-mix(in srgb,var(--a) 55%,transparent);display:inline-block" aria-hidden="true"></i> PAA04</span><h1>Personal Memory and Preference Corruption</h1>
-<p class="protect"><b>Protects:</b> Integrity and currency of the agent&#x27;s representation of the person.</p></div><div class="ehead-art"><img src="../assets/images/3d/paa04.jpg?v=4" alt="3D illustration of stacked memory discs pierced by a glowing crimson corruption shard" width="1280" height="720" fetchpriority="high"></div></div></div>
+<p class="protect"><b>Protects:</b> Integrity and currency of the agent&#x27;s representation of the person.</p></div></div></div>
 <div class="wrap layout"><nav class="toc" aria-label="On this page"><b>On this page</b>
 <a href="#story">How it fails</a><a href="#overview">Overview</a><a href="#examples">Common examples</a><a href="#scenarios">Scenarios</a><a href="#cases">Real-world cases</a><a href="#prevention">Prevention</a><a href="#test">Test it</a><a href="#crosswalk">Crosswalk</a></nav>
 <article class="prose">
@@ -27,8 +27,8 @@
 <svg viewBox="0 0 900 250" role="img" aria-label="Animated diagram of how Personal Memory and Preference Corruption happens, one step at a time. The captions below describe each step."><g class="edges"></g><g class="nodes"></g><g class="shield" opacity="0"><circle r="17"/><path d="M-6 0l4.5 4.5L7 -4.5"/></g><circle class="packet" r="9" cx="0" cy="0" opacity="0"/></svg>
 <div class="story-cap" aria-live="polite"><span class="tag">Step 1</span><p class="cap"></p></div>
 <div class="story-foot"><div class="sdots"><button class="sdot" type="button" aria-label="Go to step 1"></button><button class="sdot" type="button" aria-label="Go to step 2"></button><button class="sdot" type="button" aria-label="Go to step 3"></button><button class="sdot" type="button" aria-label="Go to step 4"></button></div><div class="legend2"><span class="lg person"><i></i>You or a person</span><span class="lg agent"><i></i>The agent</span><span class="lg service"><i></i>A service or data</span><span class="lg bad"><i></i>Hostile or unverified</span></div></div></figure>
-<p style="margin-top:12px;color:var(--ink2);font-size:15.5px">The animation steps through one representative failure and the control that stops it. Use the arrow buttons to go at your own pace.</p>
-<h2 id="overview">Overview</h2>
+<p style="margin-top:12px;color:var(--ink2);font-size:17.5px">The animation steps through one representative failure and the control that stops it. Use the arrow buttons to go at your own pace.</p>
+<figure class="content-art"><img src="../assets/images/3d/paa04.jpg?v=5" alt="3D illustration of stacked memory discs pierced by a glowing crimson corruption shard" width="2560" height="1440" loading="lazy"></figure><h2 id="overview">Overview</h2>
 <div class="facts"><div class="fact"><span>Scenarios</span><b>6</b> <small>(4 documented)</small></div><div class="fact"><span>Sourced cases</span><b>7</b></div><div class="fact"><span>Related entries</span><small>PAA03 (disclosure), PAA01 (actions beyond an accurate mandate), PAA09 (promotional memory steering)</small></div></div>
 <p>The agent&#x27;s retained account of the person&#x27;s preferences, relationships, constraints, or standing instructions becomes false, outdated, or attacker-controlled, and later influences action. Because memory persists across sessions, a single poisoned write can act long after the original interaction. This entry addresses integrity and currency of personal memory.</p>
 <h2 id="examples">Common examples of vulnerability</h2><ul><li>A forwarded message causes the agent to remember a scammer as the preferred payment contact.</li><li>An outdated address, dietary restriction, or household arrangement stays active after the person corrected it.</li><li>Untrusted web or email content writes a persistent rule (&#x27;always ...&#x27;) into long-term memory.</li><li>Third-party &#x27;remember this&#x27; prompts embed promotional preferences in assistant memory.</li><li>Corrections reach the visible memory list but not retrieval indexes, caches, or scheduled jobs.</li></ul>
@@ -59,4 +59,4 @@
 <div class='pager'><a href="PAA03.html"><small>Previous</small>PAA03 Private Life Context Exposure</a><a class="next" href="PAA05.html"><small>Next</small>PAA05 Counterparty Deception and Agent Mediated Scams</a></div></article></div></main>
 <footer><div class="wrap"><div><b>OWASP Top 10 for Personal AI Agents (PAA10)</b><br>Draft v0.1. An official OWASP documentation project. Licensed under Apache 2.0.</div>
 <div>Maintained by <a href="https://github.com/kenhuangus" rel="noopener">Ken Huang (kenhuangus)</a><br><a href="https://github.com/OWASP/Top-10-for-Personal-Agents" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/OWASP/Top-10-for-Personal-Agents/issues/new/choose" rel="noopener">Report an issue or case</a></div></div></footer>
-<script src="../assets/site.js?v=20261218d"></script></body></html>
+<script src="../assets/site.js?v=20261218e"></script></body></html>

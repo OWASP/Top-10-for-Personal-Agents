@@ -720,8 +720,8 @@ function renderTab() {
         <div class="real-box" style="--m:${m.color}">${esc(m.realWorldCase)}</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-        <button type="button" class="btn solid" id="go-vuln" style="padding:9px 16px;font-size:15px;--a:${m.color}">Inspect Vulnerable Code &rarr;</button>
-        <button type="button" class="btn line" id="go-defend" style="padding:9px 16px;font-size:15px">Skip to Defense Challenge</button>
+        <button type="button" class="btn solid" id="go-vuln" style="padding:9px 16px;font-size:17px;--a:${m.color}">Inspect Vulnerable Code &rarr;</button>
+        <button type="button" class="btn line" id="go-defend" style="padding:9px 16px;font-size:17px">Skip to Defense Challenge</button>
       </div>`;
     document.getElementById('go-vuln').onclick = () => { currentTab = 'vuln'; renderTab(); };
     document.getElementById('go-defend').onclick = () => { currentTab = 'defend'; renderTab(); };
@@ -736,7 +736,7 @@ function renderTab() {
         <pre class="codebox"><code>${esc(m.vulnCode)}</code></pre>
       </div>
       <div style="margin-top:16px">
-        <button type="button" class="btn solid" id="go-defend2" style="padding:9px 16px;font-size:15px;--a:${m.color}">Choose the Defense (+100 XP) &rarr;</button>
+        <button type="button" class="btn solid" id="go-defend2" style="padding:9px 16px;font-size:17px;--a:${m.color}">Choose the Defense (+100 XP) &rarr;</button>
       </div>`;
     document.getElementById('go-defend2').onclick = () => { currentTab = 'defend'; renderTab(); };
     bindCopy(m.vulnCode);
@@ -816,7 +816,7 @@ function handleAnswer(chosenIdx) {
     updateStageHUD();
     sync3DScene();
     fb.className = 'feedback show ok';
-    fb.innerHTML = `<strong>&#128737; Guard Deployed (+100 XP)!</strong> ${esc(m.okFeedback)} <div style="margin-top:8px"><button type="button" class="btn solid" id="view-guard-btn" style="padding:8px 14px;font-size:15px;--a:#16a34a">Inspect Mitigation &amp; Guard Code &rarr;</button></div>`;
+    fb.innerHTML = `<strong>&#128737; Guard Deployed (+100 XP)!</strong> ${esc(m.okFeedback)} <div style="margin-top:8px"><button type="button" class="btn solid" id="view-guard-btn" style="padding:8px 14px;font-size:17px;--a:#16a34a">Inspect Mitigation &amp; Guard Code &rarr;</button></div>`;
     document.getElementById('view-guard-btn').onclick = () => { currentTab = 'guard'; renderTab(); };
   } else {
     streak = 0;
@@ -1012,11 +1012,11 @@ function init3D() {
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(host.clientWidth || 640, host.clientHeight || 440);
-  renderer.setClearColor(0xf8fafc, 1);
+  renderer.setClearColor(0xf0eee6, 1);
   host.insertBefore(renderer.domElement, host.firstChild);
 
   scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xf8fafc, 16, 32);
+  scene.fog = new THREE.Fog(0xf0eee6, 16, 32);
 
   camera = new THREE.PerspectiveCamera(40, (host.clientWidth || 640) / (host.clientHeight || 440), 0.1, 100);
   const isMobileView = (host.clientWidth || window.innerWidth) < 600;
@@ -1032,7 +1032,7 @@ function init3D() {
   controls.update();
 
   // Clean studio lighting
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.35));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c2, 1.35));
   const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
   keyLight.position.set(7, 12, 9);
   scene.add(keyLight);
@@ -1041,14 +1041,14 @@ function init3D() {
   scene.add(fillLight);
 
   // Clean architectural studio floor grid
-  const grid = new THREE.GridHelper(24, 24, 0xcbd5e1, 0xe2e8f0);
+  const grid = new THREE.GridHelper(24, 24, 0xd8d2c2, 0xe3dfd2);
   grid.position.y = -0.85;
   scene.add(grid);
 
   // Subtle concentric ring on floor
   const floorRing = new THREE.Mesh(
     new THREE.RingGeometry(4.58, 4.72, 72),
-    new THREE.MeshBasicMaterial({ color: 0xcbd5e1, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0xd8d2c2, side: THREE.DoubleSide })
   );
   floorRing.rotation.x = -Math.PI / 2;
   floorRing.position.y = -0.83;
@@ -1057,7 +1057,7 @@ function init3D() {
   // Central Personal AI Agent Core Pedestal + Glossy Sphere
   const basePed = new THREE.Mesh(
     new THREE.CylinderGeometry(1.18, 1.35, 0.36, 36),
-    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4, metalness: 0.1 })
+    new THREE.MeshStandardMaterial({ color: 0xe3dfd2, roughness: 0.4, metalness: 0.1 })
   );
   basePed.position.y = -0.66;
   basePed.userData = { nodeIdx: -1 };
@@ -1153,7 +1153,7 @@ function init3D() {
     // Hexagonal plinth pedestal (clickable)
     const plinth = new THREE.Mesh(
       new THREE.CylinderGeometry(0.64, 0.74, 0.32, 6),
-      new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45, metalness: 0.08 })
+      new THREE.MeshStandardMaterial({ color: 0xe3dfd2, roughness: 0.45, metalness: 0.08 })
     );
     plinth.position.set(pos.x, -0.68, pos.z);
     plinth.userData = { nodeIdx: i };
