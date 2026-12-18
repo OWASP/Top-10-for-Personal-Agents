@@ -12,7 +12,7 @@ window.PAA10_FOUNDING_MEMBERS = [
   {name:"Yogesh Raparia", company:"Alice — Field CTO", linkedin:"https://www.linkedin.com/in/yogeshraparia/", focus:"Identifying additional risks.", photo:"assets/images/founding/yogesh-raparia.jpg", email:""},
   {name:"Sri Kumar", company:"Secure Traces — Director", linkedin:"https://www.linkedin.com/in/sk-one/", focus:"Real-world agent risks, scenarios, and mitigations.", photo:"assets/images/founding/sri-kumar.jpg", email:""},
   {name:"Ed Sewell", company:"VELOCITY AI Security Innovation Center", linkedin:"https://www.linkedin.com/in/ed-sewell-velocity-ai/", focus:"Personal agent identification and authentication requirements.", photo:"assets/images/founding/ed-sewell.jpg", email:""},
-  {name:"Amogh Sunil", company:"Lyzr AI", linkedin:"https://www.linkedin.com/in/stealthwhiz/", focus:"Traces, evals, guardrails, and permission layer.", photo:"assets/images/founding/amogh-sunil.jpg", email:""},
-  {name:"Swaleha Parveen", company:"AI Safety UAE", linkedin:"https://www.linkedin.com/in/swaleha/", focus:"LLM evaluations and guardrails.", photo:"assets/images/founding/swaleha-parveen.jpg", email:""},
+  {name:"Amogh Sunil", company:"Lyzr AI", linkedin:"https://www.linkedin.com/in/stealthwhiz/", focus:"Traces, evals, guardrails, and permission layer.", photo:"assets/images/founding/amogh-sunil.jpg", email:"stealthwhiz@gmail.com"},
+  {name:"Swaleha Parveen", company:"AI Safety UAE", linkedin:"https://www.linkedin.com/in/swaleha/", focus:"LLM evaluations and guardrails.", photo:"assets/images/founding/swaleha-parveen.jpg", email:"swaleha.parveen.ae@gmail.com"},
   {name:"Elroi Luria", company:"Independent AI Security Architect & Researcher", linkedin:"https://www.linkedin.com/in/elroiluria/", focus:"Threat modeling, delegation, and authorization boundaries.", photo:"assets/images/founding/elroi-luria.jpg", email:""},
 ];
