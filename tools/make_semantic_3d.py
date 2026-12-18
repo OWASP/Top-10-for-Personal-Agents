@@ -95,8 +95,7 @@ def label(d,x,y,text,c=INK,size=133,anchor='la',bg=(250,249,245,235)):
     return box
 
 def title_block(d,code,name,c):
-    label(d,120,80,code,c,size=126)
-    f=font(124); b=d.textbbox((124,300),name,font=f); d.rounded_rectangle([b[0]-28,b[1]-20,b[2]+28,b[3]+24],radius=36,fill=(250,249,245,240)); d.text((124,300),name,font=f,fill=INK)
+    pass  # no title text inside image; card below carries title
 
 def save(im,name):
     os.makedirs(OUT,exist_ok=True)
@@ -114,9 +113,8 @@ def paa01():
     for i,p in enumerate(pts):
         sphere(d,p[0],p[1],86-i*4,lerp((90,160,110),c,i/(len(pts)-1)))
     iso_box(d,300,1120,300,150,190,(90,160,110))  # start mandate block
-    label(d,600,1240,'your instruction',(50,110,70),126,'ma')
-    label(d,1900,190,'agent drifts away',c,133,'ma')
-    label(d,1900,1120,'intended path',(50,110,70),126,'ma')
+    label(d,1750,150,'agent drifts away',c,133,'ma')
+    label(d,1750,1210,'intended path',(50,110,70),126,'ma')
     title_block(d,'PAA01','Mandate Drift',c); save(im,'paa01.jpg')
 
 # ---------- PAA02 Account Takeover: gate + keys seized ----------
@@ -134,9 +132,8 @@ def paa02():
     d.line([(2260,840),(2410,780)],fill=(215,160,40),width=50)
     arrow(d,(1620,760),(1900,620),(200,60,60),w=44)
     person(d,520,1150,1.15,(90,130,190))
-    label(d,520,1180,'you',(60,90,150),126,'ma')
-    label(d,1280,1180,'your account',INK,126,'ma')
-    label(d,1850,150,'keys taken',(200,60,60),126,'ma')
+    label(d,1750,150,'keys taken',(200,60,60),126,'ma')
+    label(d,900,1220,'your account',INK,126,'ma')
     title_block(d,'PAA02','Account Takeover',c); save(im,'paa02.jpg')
 
 # ---------- PAA03 Private Context Exposure: files leaking ----------
@@ -152,8 +149,8 @@ def paa03():
     for i,(x,y) in enumerate([(1450,760),(1720,620),(1980,500),(2200,400)]):  # leaking files
         iso_box(d,x,y+190,240,90,300,lerp((240,200,90),(220,90,70),i/3))
         arrow(d,(x-70,y+120),(x+30,y+60),(200,60,60),w=30)
-    label(d,800,1180,'private life files',INK,126,'ma')
     label(d,1950,170,'leaks out',(200,60,60),133,'ma')
+    label(d,800,1220,'private files',INK,126,'ma')
     title_block(d,'PAA03','Private Context Exposure',c); save(im,'paa03.jpg')
 
 # ---------- PAA04 Memory Corruption: poisoned database ----------
@@ -169,15 +166,14 @@ def paa04():
     # injector syringe-like arrow from right
     arrow(d,(2250,420),(1560,760),(215,60,70),w=48)
     iso_box(d,2050,620,360,140,300,(215,60,70))
-    label(d,2150,700,'bad input',(215,60,70),126,'ma')
-    label(d,1050,1180,'agent memory',INK,126,'ma')
+    label(d,2100,760,'bad input',(215,60,70),126,'ma')
+    label(d,1050,1220,'agent memory',INK,126,'ma')
     title_block(d,'PAA04','Memory Corruption',c); save(im,'paa04.jpg')
 
 # ---------- PAA05 Counterparty Deception: mask ----------
 def paa05():
     c=(215,140,40); im=canvas(c); im=shadow(im,1280,1180,900); d=ImageDraw.Draw(im,'RGBA')
     person(d,620,1150,1.25,(90,160,110))
-    label(d,620,1180,'you',(50,110,70),126,'ma')
     person(d,1900,1150,1.25,(70,70,90))
     # friendly mask held in front of dark figure
     d.ellipse([1620,330,2180,830],fill=(250,240,215),outline=INK,width=10)
@@ -185,8 +181,8 @@ def paa05():
     d.arc([1760,540,2040,780],15,165,fill=(90,160,110),width=36)
     d.line([(2180,600),(2320,760)],fill=INK,width=26)  # mask stick
     arrow(d,(900,760),(1500,760),(215,140,40),w=44)
-    label(d,1200,860,'trusts the mask',INK,126,'ma')
-    label(d,1800,160,'fake seller',(200,60,60),126,'ma')
+    label(d,1900,150,'fake seller',(200,60,60),126,'ma')
+    label(d,800,1220,'trusts the mask',INK,126,'ma')
     title_block(d,'PAA05','Counterparty Deception',c); save(im,'paa05.jpg')
 
 # ---------- PAA06 Unauthorized Spending: payment bypass ----------
@@ -201,8 +197,8 @@ def paa06():
         d.ellipse([x-82,y-82,x+82,y+82],outline=shade((240,195,60),0.65),width=8)
         d.text((x,y),'$',font=font(126),fill=shade((240,195,60),0.5),anchor='mm')
     arrow(d,(1540,820),(1980,760),(200,60,60),w=48)
-    label(d,1260,1180,'payment gate',INK,126,'ma')
-    label(d,2000,220,'money out',(200,60,60),126,'ma')
+    label(d,1950,180,'money out',(200,60,60),126,'ma')
+    label(d,1100,1220,'payment gate',INK,126,'ma')
     title_block(d,'PAA06','Unauthorized Spending',c); save(im,'paa06.jpg')
 
 # ---------- PAA07 Social Representation: speech in your name ----------
@@ -211,7 +207,6 @@ def paa07():
     person(d,560,1150,1.2,(160,160,170))
     d.line([(470,760),(650,940)],fill=(200,60,60),width=36)  # you silenced X
     d.line([(650,760),(470,940)],fill=(200,60,60),width=36)
-    label(d,560,1180,'you',INK,126,'ma')
     iso_box(d,1050,1150,460,180,560,(70,110,200))  # agent robot block
     sphere(d,1280,470,150,(120,170,240))
     d.ellipse([1225,440,1275,495],fill=INK); d.ellipse([1290,440,1340,495],fill=INK)
@@ -221,8 +216,8 @@ def paa07():
         d.polygon([(x+60,y+210),(x+170,y+210),(x-40,y+330)],fill=(250,249,245),outline=c)
         for j in range(2):
             d.rounded_rectangle([x+70,y+58+j*74,x+w-140+j*90,y+96+j*74],radius=18,fill=(150,175,220))
-    label(d,1400,1180,'agent speaks',c,126,'ma')
-    label(d,2000,150,'in your name',(200,60,60),133,'ma')
+    label(d,1950,150,'in your name',(200,60,60),133,'ma')
+    label(d,1200,1220,'agent speaks',c,126,'ma')
     title_block(d,'PAA07','Social Representation',c); save(im,'paa07.jpg')
 
 # ---------- PAA08 Household Consent: home boundary ----------
@@ -244,27 +239,26 @@ def paa08():
     sphere(d,1280,470,80,(200,60,60))  # listening mic orb on roof
     d.arc([1150,340,1410,600],200,340,fill=(200,60,60),width=26)
     d.arc([1080,270,1480,670],200,340,fill=(200,60,60),width=22)
-    label(d,1280,1270,'who agreed to listen?',INK,126,'ma')
+    label(d,1280,1220,'who agreed to listen?',INK,126,'ma')
     title_block(d,'PAA08','Household Consent',c); save(im,'paa08.jpg')
 
 # ---------- PAA09 Manipulation of Choice: steered fork ----------
 def paa09():
     c=(150,90,190); im=canvas(c); im=shadow(im,1280,1180,950); d=ImageDraw.Draw(im,'RGBA')
-    person(d,480,1150,1.15,(90,130,190)); label(d,480,1180,'you',(60,90,150),126,'ma')
+    person(d,480,1150,1.15,(90,130,190))
     # two choice paths: dim fair path up, glowing steered path down-right
     dashed(d,(700,900),(2050,520),(120,160,120),w=26)
     iso_box(d,1980,640,380,150,300,(120,180,130))
-    label(d,2170,670,'best option',(50,110,70),126,'ma')
     pts=[(700,980),(1150,1020),(1600,1080),(2050,1120)]
     for i in range(len(pts)-1): arrow(d,pts[i],pts[i+1],(215,90,60),w=64)
     iso_box(d,1980,1250,420,160,340,(215,90,60))
-    label(d,2050,1240,'pushed choice',(200,60,60),126,'ma')
+    label(d,1950,1220,'pushed choice',(200,60,60),126,'ma')
     # steering hand magnet above
     sphere(d,1400,560,150,(215,90,60))
     for a in (-50,-20,10,40):
         x=1400+260*math.cos(math.radians(90+a)); y=560+260*math.sin(math.radians(90+a))
         arrow(d,(1400,700),(x,y+160),(215,90,60),w=26)
-    label(d,1700,90,'agent steers you',(200,60,60),133,'ma')
+    label(d,1650,140,'agent steers you',(200,60,60),133,'ma')
     title_block(d,'PAA09','Manipulation of Choice',c); save(im,'paa09.jpg')
 
 # ---------- PAA10 Loss of Control: stop disconnected ----------
@@ -283,9 +277,8 @@ def paa10():
     d.line([(1010,820),(1090,980)],fill=(200,60,60),width=40)  # cut X
     d.line([(1090,820),(1010,980)],fill=(200,60,60),width=40)
     person(d,620,1180,0.0,(0,0,0)) if False else None
-    label(d,720,1240,'your stop switch',INK,126,'ma')
-    label(d,1800,160,'keeps running',(200,60,60),133,'ma')
-    label(d,1050,420,'disconnected',(200,60,60),126,'ma')
+    label(d,700,1220,'your stop switch',INK,126,'ma')
+    label(d,1850,150,'keeps running',(200,60,60),133,'ma')
     title_block(d,'PAA10','Loss of Control',c); save(im,'paa10.jpg')
 
 # ---------- hero + leadership + features ----------
