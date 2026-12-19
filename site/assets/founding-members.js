@@ -4,6 +4,7 @@
 window.PAA10_FOUNDING_MEMBERS = [
   {name:"Kevin Wu", company:"OpenAI DeployCo — Safeguards AI (Reins)", linkedin:"https://www.linkedin.com/in/kevincwuu/", focus:"Reproducible security evaluations and runtime control verification.", photo:"assets/images/founding/kevin-wu.jpg", email:""},
   {name:"Adwait Arun Sathe", company:"Meta", linkedin:"https://www.linkedin.com/in/adwait-sathe/", focus:"PAA03 private context exposure and PAA01 mandate drift.", photo:"assets/images/founding/adwait-sathe.jpg", email:"adwait.asathe@gmail.com"},
+  {name:"Manish Bhatt", company:"Amazon Leo — AI Security Researcher", linkedin:"https://www.linkedin.com/in/manishbhatt132123/", focus:"Industry technical specialist; serious treatment of risk and harm.", photo:"", email:"manish.bhatt13212@gmail.com"},
   {name:"Idan Habler", company:"Cisco", linkedin:"https://www.linkedin.com/in/idan-habler/", focus:"Published attacks and safeguards for memory, privacy, delegated access.", photo:"assets/images/founding/idan-habler.jpg", email:""},
   {name:"Alan Aqrawi", company:"Accenture", linkedin:"https://www.linkedin.com/in/aaqrawi/", focus:"Filling gaps where needed.", photo:"assets/images/founding/alan-aqrawi.jpg", email:""},
   {name:"Amber Bennoui", company:"Jiffy Labs — AI supply chain security (formerly Datadog, Chainguard)", linkedin:"https://www.linkedin.com/in/amber-bennoui/", focus:"Co-founded the AI Security Alliance; research on AI supply chain security.", photo:"assets/images/founding/amber-bennoui.jpg", email:"amber@jiffylabs.ai"},
@@ -17,4 +18,5 @@ window.PAA10_FOUNDING_MEMBERS = [
   {name:"Elroi Luria", company:"Independent AI Security Architect & Researcher", linkedin:"https://www.linkedin.com/in/elroiluria/", focus:"Threat modeling, delegation, and authorization boundaries.", photo:"assets/images/founding/elroi-luria.jpg", email:"elroi.luria@gmail.com"},
   {name:"Hammad Atta", company:"OWASP Agentic Skills Top 10 Co-Lead", linkedin:"https://www.linkedin.com/in/hammad-a-51048729/", focus:"Mapping against MAESTRO and OWASP frameworks.", photo:"assets/images/founding/hammad-atta.jpg", email:"hmmdatta@gmail.com"},
   {name:"Paolo Costanzo", company:"Independent AI Security Researcher (CoDe RTD)", linkedin:"https://www.linkedin.com/in/paolocostanzoit/", focus:"PAA01 mandate drift and MCP approval verification.", photo:"assets/images/founding/paolo-costanzo.jpg", email:"paolo.costanzo@owasp.org"},
+  {name:"Tapan Chugh", company:"University of Washington — PhD Candidate", linkedin:"https://www.linkedin.com/in/tapan-chugh/", focus:"Publicly documented examples, reproducible demonstrations, and mitigation evaluation.", photo:"", email:"tapanc@cs.washinton.edu"},
 ];
