@@ -84,6 +84,13 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: An enterprise productivity-suite defect rather than an external prompt-injection exploit, but it moves Copilot confidential-email boundary failure from researcher demonstration (EchoLeak) to a confirmed production incident.
 - Sources: [BleepingComputer, 2026](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/); [TechInformed, 2026](https://techinformed.com/copilot-chat-bug-summarized-labeled-emails-despite-dlp-rules/)
 
+### Here Comes the AI Worm: a self-replicating prompt spreads between email assistants and leaks each person's emails (2025-10)
+
+- Type: Researcher demonstration; supporting evidence; source read directly; maps to: Scenario 3
+- What happened: In the AI Worm paper (see PAA04), a self-replicating prompt moves from one person's email assistant to the next, and each infected assistant carries out the attacker's payload, such as leaking its owner's emails. With the leak payload, the assistant adds confidential details from the person's other emails to the draft, which the person then sends, and the recipient's assistant is infected in turn. The paper reports this worked in all 1,000 test drafts on Gemini 1.5 Flash, and estimates that each infected client infects about 20 new ones. The authors also ran a sanity check of a leak variant on Gemini Advanced in Gmail, which produced a draft that carried the worm.
+- Caveats: The worm needs the person to ask for a draft and send it. The paper lists an automatic reply as a possible trigger but does not test it, and the Gmail check produced only a draft. See PAA04 for the other caveats.
+- Sources: [ACM CCS 2025 paper](https://doi.org/10.1145/3719027.3765196)
+
 ### No documented case of an agent mixing a person's private and work context
 
 - Type: No real-world case found; maps to: Scenario 1, Scenario 2
@@ -152,3 +159,4 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [MLQ.ai summary of Reuters report (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://mlq.ai/news/metas-muse-agent-showed-unrequested-bank-balances-and-read-signal-messages-in-early-mishaps-reuters-reports/)
 - [BleepingComputer, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/)
 - [TechInformed, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://techinformed.com/copilot-chat-bug-summarized-labeled-emails-despite-dlp-rules/)
+- [ACM CCS 2025 paper (Here Comes the AI Worm: a self-replicating prompt spreads between email assistants and leaks each person's emails)](https://doi.org/10.1145/3719027.3765196)
