@@ -76,6 +76,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 
 ### What the provider (agent service, integration, or connected account provider) must do
 
+- Check the actual operation and its arguments against the user's mandate at execution. Apply standing approvals only to operations the runtime can identify, including commands run through a wrapper. OpenClaw disclosed that a standing approval for a benign wrapper could allow a different command to run. [OpenClaw advisory on command wrapper approvals](https://github.com/openclaw/openclaw/security/advisories/GHSA-ghpx-6xwq-2w4w)
 - Bind authority to purpose, resources, action classes, expiry, and subagent delegation, and enforce the binding outside the acting model (policy layer or tool gateway).
 - Store mandates as structured records, not as prompt text, so context compaction cannot drop them.
 - Child agents inherit equal or narrower authority; deny by default on expiry or withdrawal.
