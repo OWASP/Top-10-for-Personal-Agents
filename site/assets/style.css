@@ -696,3 +696,8 @@ button.menu{padding:0!important;color:#1F1E1D!important;place-items:center}
 button.menu svg{width:30px!important;height:30px!important;max-width:none!important}
 
 .lead-avatar.initials{display:flex;align-items:center;justify-content:center;color:#fff;font-size:40px;font-weight:800;border-radius:50%;width:112px;height:112px;margin-bottom:12px}
+
+/* Four co-leads in one row on desktop (Ken, Dec 20 2026) */
+.lead-grid.colead-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.lead-grid.colead-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.lead-grid.colead-grid{grid-template-columns:1fr}}
