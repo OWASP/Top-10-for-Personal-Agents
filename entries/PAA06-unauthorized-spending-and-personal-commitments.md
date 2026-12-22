@@ -77,6 +77,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 
 ### What the provider (agent service, integration, or connected account provider) must do
 
+- Keep each approved payment's operation ID and final outcome outside the agent state that can be restored. On resume, reconcile the payment with the provider before retrying. In the ACRFence simulation, a restored agent generated a new request ID and the bank processed the same payment twice. [ACRFence checkpoint and restore study](https://arxiv.org/html/2603.20625v1#S3)
 - Bind approval to payee, total amount and currency, fees, dates, recurring terms, and cancellation consequences; changed terms require renewed approval.
 - Enforce aggregate limits, idempotency keys, transaction-status checks, and resource caps outside the model.
 - Block execution when material terms are uncertain.

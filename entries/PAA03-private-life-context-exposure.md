@@ -101,6 +101,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 
 ### What the provider (agent service, integration, or connected account provider) must do
 
+- Consider what the receiving site can infer from the action itself. If a registration page offers a route for members of a private group, use the general route unless the user authorizes revealing that affiliation. AgentTell reproduced this disclosure in controlled browser tasks where choosing an option revealed the private fact. [AgentTell browser privacy study](https://arxiv.org/abs/2609.32915)
 - Enforce context separation in retrieval, tool access, credentials, and outbound actions; profile labels alone are not isolation.
 - Apply source-level protection to sensitive inferences, not only source records.
 - Limit approved transfers to the approved content and audience; show the diff between what was approved and what is sent.

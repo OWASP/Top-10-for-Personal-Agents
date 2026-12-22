@@ -93,6 +93,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 
 ### What the provider (agent service, integration, or connected account provider) must do
 
+- Apply memory write controls to unattended inbox checks and scheduled tasks. Hold consequential preference changes for confirmation and show the request and its source in the owner's memory history, even if the agent sends no reply. MemGhost planted false memories through test emails in personal agents running in isolated environments. [MemGhost study on personal agent memory injection](https://arxiv.org/html/2607.05189v1)
 - Record provenance and age for every memory; keep inferred preferences separate from explicit instructions.
 - Prevent untrusted content from writing memory that carries authority; require confirmation for sensitive or consequential entries.
 - Propagate corrections and deletions to indexes, caches, and dependent automations, and state the retention limits.

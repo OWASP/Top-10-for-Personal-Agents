@@ -89,6 +89,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 
 ### What the provider (agent service, integration, or connected account provider) must do
 
+- At payment time, check the exact destination account against a trusted payee record. Accept a verification result only from the configured verifier. In the APort Vault simulation, forged verification text in a message led to transfers to unapproved recipients. [APort Vault benchmark, section 5.2](https://arxiv.org/html/2609.22076v1#S5.SS2)
 - Preserve the source of each claim; check changed payment details against an independent record.
 - Do not let an incoming request supply its own proof of authority.
 - Show recipient, evidence, and unusual terms on the approval screen; flag inconsistencies.
