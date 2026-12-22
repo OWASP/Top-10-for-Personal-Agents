@@ -31,7 +31,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [runZero (CVE-2026-25253: one crafted link steals an OpenClaw gateway token)](https://www.runzero.com/blog/openclaw/)
 - [Snyk analysis (postmark-mcp: a trojanized email connector BCCs every message to an attacker)](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/)
 - [Dark Reading (postmark-mcp: a trojanized email connector BCCs every message to an attacker)](https://www.darkreading.com/application-security/malicious-mcp-server-exfiltrates-secrets-bcc)
-- [The Hacker News, Nov 2026 (NebuSec demonstrates single-webpage hijacking of Meta Muse personal AI agent)](https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html)
+- [NebuSec, 20 Nov 2026 (Meta Muse disclosure and credential storage access)](https://nebusec.ai/research/inside-meta-muse/)
 - [The Hacker News, Dec 2026 (Trojanized GitHub MCP servers (MIOU campaign) deploy Beretta stealer on startup)](https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html)
 ### PAA03: Private Life Context Exposure
 
@@ -53,6 +53,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [MLQ.ai summary of Reuters report (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://mlq.ai/news/metas-muse-agent-showed-unrequested-bank-balances-and-read-signal-messages-in-early-mishaps-reuters-reports/)
 - [BleepingComputer, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/)
 - [TechInformed, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://techinformed.com/copilot-chat-bug-summarized-labeled-emails-despite-dlp-rules/)
+- [NebuSec, 20 Nov 2026 (Meta Muse disclosure through browser traffic, also indexed under PAA02)](https://nebusec.ai/research/inside-meta-muse/)
 ### PAA04: Personal Memory and Preference Corruption
 
 - [MemSecBench: memory poisoning from persistence to repair](https://arxiv.org/pdf/2607.27080)

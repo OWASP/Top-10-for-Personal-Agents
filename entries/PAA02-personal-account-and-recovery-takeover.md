@@ -68,12 +68,12 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Caveats: Scale is disputed: Koi's reporting, as summarized elsewhere, cites about 1,643 downloads, and other coverage claims thousands of redirected emails a day. Snyk does not quantify the impact, and those higher figures are unverified.
 - Sources: [Snyk analysis](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/); [Dark Reading](https://www.darkreading.com/application-security/malicious-mcp-server-exfiltrates-secrets-bcc)
 
-### NebuSec demonstrates single-webpage hijacking of Meta Muse personal AI agent (2026-11)
+### NebuSec demonstrates private data disclosure and access to Meta Muse credential storage (2026-11-20)
 
-- Type: Researcher demonstration; direct match; secondary coverage only; maps to: Scenario 1
-- What happened: Security firm NebuSec demonstrated that a single malicious webpage visited or processed by Meta's cloud-hosted personal AI agent, Muse, could hijack the agent and silently extract private chat histories, stored memories, and connected account credentials without triggering user approval prompts.
-- Caveats: Controlled researcher demonstration rather than confirmed exploitation in the wild. Summarized from The Hacker News coverage; the underlying NebuSec technical write-up was not read directly.
-- Sources: [The Hacker News, Nov 2026](https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html)
+- Type: Researcher demonstration, reviewed at the primary source. Supports credential isolation.
+- What happened: NebuSec demonstrated that processing a webpage could lead to private chats and memories leaving Muse without an approval prompt. In a later stage, the researchers escaped the agent's container and reached credential storage inside the user's VM. See [PAA03](PAA03-private-life-context-exposure.md) for the outbound disclosure risk.
+- Caveats: The demonstration reached credential storage within one user's VM. The report does not establish connected-account takeover or exploitation against users. NebuSec says the reported flaws were patched before publication.
+- Sources: [NebuSec's technical report](https://nebusec.ai/research/inside-meta-muse/)
 
 ### Trojanized GitHub MCP servers (MIOU campaign) deploy Beretta stealer on startup (2026-12)
 
@@ -138,5 +138,5 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [runZero (CVE-2026-25253: one crafted link steals an OpenClaw gateway token)](https://www.runzero.com/blog/openclaw/)
 - [Snyk analysis (postmark-mcp: a trojanized email connector BCCs every message to an attacker)](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/)
 - [Dark Reading (postmark-mcp: a trojanized email connector BCCs every message to an attacker)](https://www.darkreading.com/application-security/malicious-mcp-server-exfiltrates-secrets-bcc)
-- [The Hacker News, Nov 2026 (NebuSec demonstrates single-webpage hijacking of Meta Muse personal AI agent)](https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html)
+- [NebuSec, 20 Nov 2026 (Meta Muse disclosure and credential storage access)](https://nebusec.ai/research/inside-meta-muse/)
 - [The Hacker News, Dec 2026 (Trojanized GitHub MCP servers (MIOU campaign) deploy Beretta stealer on startup)](https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html)
