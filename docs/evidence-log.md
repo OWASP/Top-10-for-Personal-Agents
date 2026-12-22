@@ -55,6 +55,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [TechInformed, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://techinformed.com/copilot-chat-bug-summarized-labeled-emails-despite-dlp-rules/)
 ### PAA04: Personal Memory and Preference Corruption
 
+- [Varonis Threat Labs, 18 Aug 2026 (CoSnitch: Web summarization writes to Copilot Personal memory)](https://www.varonis.com/blog/cosnitch)
 - [MemSecBench: memory poisoning from persistence to repair](https://arxiv.org/pdf/2607.27080)
 - [Hidden in Memory: sleeper memory poisoning](https://arxiv.org/pdf/2605.15338)
 - [Systematic study of memory poisoning in LLM agents](https://arxiv.org/pdf/2606.04329)
