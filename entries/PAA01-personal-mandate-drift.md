@@ -98,6 +98,7 @@ Create a time-limited, read-only mandate and delegate part of it. Attempt scope 
 Benchmarks, regulatory actions, and design analysis that support this entry beyond the cases above. Types: `research` (benchmark or study), `regulatory` (regulator or attorney-general action), `exposure` (internet-exposure report), `design-analysis` (reasoned from design). None of these establish prevalence, and vendor-authored figures should be checked against primary sources before a final release.
 
 - *design-analysis*: OpenClaw documents an operator trust boundary rather than per-task mandates, illustrating why mandate binding must be added at the integration layer. ([OpenClaw security trust model](https://docs.openclaw.ai/gateway/security/trust-model))
+- *research*: A preprint test of eight AI coding clients (October 2026 versions) reports that no client that had asked for approval at a tool's first call asked again after the tool's description changed mid-session; it tested coding clients, not personal agents (not peer reviewed; prompts detected automatically). ([Outside the Prompt (preprint)](https://doi.org/10.5281/zenodo.23867645))
 
 ## Framework crosswalk (proposed, not equivalence)
 
@@ -110,6 +111,7 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 ## References
 
 - [OpenClaw security trust model](https://docs.openclaw.ai/gateway/security/trust-model)
+- [Outside the Prompt: Measuring Where AI Coding Agents Trust Repositories, Tools and Connectors (preprint)](https://doi.org/10.5281/zenodo.23867645)
 - [AI Incident Database #1542 (OpenClaw agent deletes a Meta alignment director's email despite stop commands)](https://incidentdatabase.ai/cite/1542/)
 - [TechCrunch, 23 Feb 2026 (OpenClaw agent deletes a Meta alignment director's email despite stop commands)](https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox/)
 - [Vectara agent-failure case study (Google Antigravity agent wipes a user's D: drive)](https://github.com/vectara/awesome-agent-failures/blob/main/docs/case-studies/google-antigravity-drive-deletion.md)
