@@ -159,6 +159,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [Silicon UK on the Garante fine (Replika removes erotic roleplay (2023) and OpenAI retires GPT-4o (2026))](https://www.silicon.co.uk/cloud/ai/italy-replika-ai-fine-614621)
 - [Reco write-up (Moltbook exposure leaves agent API tokens and emails to be rotated)](https://www.reco.ai/blog/openclaw-the-ai-agent-security-crisis-unfolding-right-now)
 - [The engineer's post (Runaway iMessage agent stopped only by pulling the power cord)](https://chrisboyd.me/blog/openclaw-meltdown/)
+- [Wells Fargo Online Access Agreement, Section 15(f) (evidence of revoking an AI agent's authorization)](https://www.wellsfargo.com/online-banking/online-access-agreement/)
 
 ## Known gaps
 

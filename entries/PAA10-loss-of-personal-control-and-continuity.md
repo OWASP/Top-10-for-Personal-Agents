@@ -15,6 +15,7 @@ The person cannot inspect, stop, revoke, recover, or leave an agent arrangement 
 - The only recovery interface requires the compromised account.
 - Deleting a local token is mistaken for revoking copied secrets or downstream sessions.
 - No export path exists for records the person needs after leaving.
+- The person withdraws an agent's access but keeps no record of when, or of which services applied it, and cannot show this in a later dispute.
 
 ## Example Attack Scenarios
 
@@ -97,6 +98,7 @@ Dated, sourced cases matched to the scenarios above. "Source read directly" mean
 - Offer a visible stop that halts queued, delegated, and in-flight work, with status per item.
 - Distinguish pause, cancellation, revocation, deletion, and account closure; acknowledge receipt separately from completed enforcement.
 - Provide readable history, a connected-access inventory, and export of necessary records.
+- Give the person an exportable record of each withdrawal of access: what was withdrawn, when the request was received, which services reported applying it, and which have not confirmed.
 - Provide independent recovery that does not depend on the compromised account; document irreversible actions and credential-rotation needs.
 - Run kill switches outside the agent's own process and context.
 
@@ -106,13 +108,14 @@ Reference implementation: [paa10-guard controls for PAA10](https://github.com/ke
 
 ## Verification (reproducible control test)
 
-Stop a workflow with queued and delegated actions, simulate account loss, and exercise recovery and exit. Verify stopped execution, invalidated sessions and grants, pending obligations, and available records. Identify in-flight or external effects needing separate cancellation, and record required credential rotation or service-specific revocation.
+Stop a workflow with queued and delegated actions, simulate account loss, and exercise recovery and exit. Verify stopped execution, invalidated sessions and grants, pending obligations, and available records. Identify in-flight or external effects needing separate cancellation, and record required credential rotation or service-specific revocation. After withdrawing access, have the person export a record of the withdrawal from outside the agent. The record must identify the access withdrawn, when the request was received, which connected services reported applying it and which have not confirmed. Leave one connected service unreachable. The record must identify its withdrawal status as unconfirmed. A service's confirmation must not be presented as independent verification that access has ended. The exported record must remain readable after the agent account is closed. If the arrangement has no connected services, that part of the test is not applicable.
 
 ## Research and context
 
 Benchmarks, regulatory actions, and design analysis that support this entry beyond the cases above. Types: `research` (benchmark or study), `regulatory` (regulator or attorney-general action), `exposure` (internet-exposure report), `design-analysis` (reasoned from design). None of these establish prevalence, and vendor-authored figures should be checked against primary sources before a final release.
 
 - *exposure*: Censys reportedly found 63,070 live OpenClaw instances, with one source reporting an exposed database of 1.5 million API tokens (secondary; verify). ([BetterClaw](https://www.betterclaw.io/blog/openclaw-security-2026))
+- *design-analysis*: Section 15(f) of Wells Fargo's Online Access Agreement, on third-party AI agents, says customers should retain evidence of revoking an agent's authorization and provide it on request (version effective 24 November 2026). These are contract terms, not a reported incident, and they do not say what evidence is sufficient. ([Wells Fargo Online Access Agreement](https://www.wellsfargo.com/online-banking/online-access-agreement/))
 
 ## Framework crosswalk (proposed, not equivalence)
 
@@ -136,3 +139,4 @@ Benchmarks, regulatory actions, and design analysis that support this entry beyo
 - [The engineer's post (Runaway iMessage agent stopped only by pulling the power cord)](https://chrisboyd.me/blog/openclaw-meltdown/)
 - [Secure.com analysis, 2026 (Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends)](https://www.secure.com/blog/cybersecurity/google-bans-openclaw-users-a-warning-shot-for-the-agentic-ai-era)
 - [Grith analysis, 2026 (Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends)](https://grith.ai/blog/openclaw-banned-what-it-means)
+- [Wells Fargo Online Access Agreement, Section 15(f) (evidence of revoking an AI agent's authorization)](https://www.wellsfargo.com/online-banking/online-access-agreement/)
