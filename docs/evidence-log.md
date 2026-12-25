@@ -33,6 +33,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [Dark Reading (postmark-mcp: a trojanized email connector BCCs every message to an attacker)](https://www.darkreading.com/application-security/malicious-mcp-server-exfiltrates-secrets-bcc)
 - [The Hacker News, Nov 2026 (NebuSec demonstrates single-webpage hijacking of Meta Muse personal AI agent)](https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html)
 - [The Hacker News, Dec 2026 (Trojanized GitHub MCP servers (MIOU campaign) deploy Beretta stealer on startup)](https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html)
+- [Zenity Labs, 4 Feb 2026 (OpenClaw or OpenDoor: a shared document makes OpenClaw add an attacker's chat channel)](https://labs.zenity.io/post/openclaw-or-opendoor-indirect-prompt-injection-makes-openclaw-vulnerable-to-backdoors-and-much-more)
 ### PAA03: Private Life Context Exposure
 
 - [Agent CI Bench summary (secondary source)](https://aiweekly.co/alerts/agent-ci-bench-finds-most-frontier-agents-leak-private-data)
@@ -53,6 +54,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [MLQ.ai summary of Reuters report (Meta Muse personal AI agent accesses Signal messages and surfaces unrequested bank balances)](https://mlq.ai/news/metas-muse-agent-showed-unrequested-bank-balances-and-read-signal-messages-in-early-mishaps-reuters-reports/)
 - [BleepingComputer, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/)
 - [TechInformed, 2026 (Microsoft 365 Copilot DLP bypass (CW1226324): Copilot summarizes confidential labeled emails)](https://techinformed.com/copilot-chat-bug-summarized-labeled-emails-despite-dlp-rules/)
+- [ACM CCS 2025 paper (Here Comes the AI Worm: a self-replicating prompt spreads between email assistants and leaks each person's emails)](https://doi.org/10.1145/3719027.3765196)
 ### PAA04: Personal Memory and Preference Corruption
 
 - [MemSecBench: memory poisoning from persistence to repair](https://arxiv.org/pdf/2607.27080)
@@ -70,6 +72,8 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [Spring Security advisory, CVE-2026-41713 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://spring.io/security/cve-2026-41713)
 - [CVE-2026-41713 record (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.cve.org/CVERecord?id=CVE-2026-41713)
 - [SentinelOne, CVE-2026-31245 (Memory-layer CVEs: Spring AI PromptChatMemoryAdvisor (CVE-2026-41713) and Mem0 (CVE-2026-31245))](https://www.sentinelone.com/vulnerability-database/cve-2026-31245/)
+- [Zenity Labs, 4 Feb 2026 (OpenClaw or OpenDoor: a scheduled task keeps attacker instructions in OpenClaw's SOUL.md)](https://labs.zenity.io/post/openclaw-or-opendoor-indirect-prompt-injection-makes-openclaw-vulnerable-to-backdoors-and-much-more)
+- [ACM CCS 2025 paper (Here Comes the AI Worm: a self-replicating prompt spreads through email assistants' retrieval indexes)](https://doi.org/10.1145/3719027.3765196)
 ### PAA05: Counterparty Deception and Agent Mediated Scams
 
 - [Bitdefender: AI shopping agents, bank warnings on scams](https://www.bitdefender.com/en-us/blog/hotforsecurity/ai-agent-online-shopping-banks-scams-privacy)
