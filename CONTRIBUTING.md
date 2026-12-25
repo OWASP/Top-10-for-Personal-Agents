@@ -27,3 +27,11 @@ You can also open a [case issue](../../issues/new/choose) if you prefer to send 
 ## Site
 
 The GitHub Pages site lives in `site/` and is deployed by `.github/workflows/pages.yml` on every push to `main`.
+
+### Adding a founding member
+
+Founding Members on the Project Leads page are data-driven. Edit
+`site/assets/founding-members.js`: append one object (name, company, linkedin,
+focus, optional photo path under `site/assets/images/founding/`, optional email).
+Display order is array order, most prestigious company first. No HTML edit needed.
+Source of truth for sign-ups is the contributor sign-up Google Doc.

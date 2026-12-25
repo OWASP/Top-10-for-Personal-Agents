@@ -1,23 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PAA06 Unauthorized Spending and Personal Commitments | OWASP Top 10 for Personal AI Agents</title><meta name="description" content="An agent creates an economic or contractual effect beyond the person&#x27;s accepted terms, including a mistaken purchase, recurring charge, cancellation, or re">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#F0EEE6">
 <meta property="og:title" content="PAA06 Unauthorized Spending and Personal Commitments | OWASP Top 10 for Personal AI Agents"><meta property="og:description" content="An agent creates an economic or contractual effect beyond the person&#x27;s accepted terms, including a mistaken purchase, recurring charge, cancellation, or re"><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E10%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="../assets/style.css?v=20261209"></head>
+<link rel="stylesheet" href="../assets/style.css?v=20261218h"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png"><link rel="apple-touch-icon" href="../favicon-192.png"><link rel="shortcut icon" href="../favicon.ico"></head>
 <body style="--a:#4D7C0F"><a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="top"><div class="wrap">
 <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">10</span><span>PAA10</span></a>
 <button class="theme menu" id="menu" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<ul><li><a href="../index.html#top10">The Top 10</a></li><li><a href="../index.html#how">How it works</a></li><li><a href="../index.html#crosswalk">Crosswalk</a></li><li><a href="../index.html#evidence">Evidence</a></li><li><a href="../index.html#mitigation">Mitigation</a></li><li><a href="../index.html#contribute">Contribute</a></li>
-<li><a href="https://github.com/OWASP/Top-10-for-Personal-Agents" rel="noopener">GitHub</a></li>
-<li><button class="theme" id="theme" aria-label="Toggle light and dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></li></ul>
+<ul><li><a href="../index.html">Home</a></li><li><a href="../leadership.html">Project Leads</a></li><li><a href="../game.html">3D Game</a></li><li><a href="../index.html#how">How it works</a></li><li><a href="../index.html#crosswalk">Crosswalk</a></li><li><a href="../index.html#evidence">Evidence</a></li><li><a href="../index.html#mitigation">Mitigation</a></li><li><a href="../index.html#contribute">Contribute</a></li><li><a href="https://github.com/OWASP/Top-10-for-Personal-Agents" rel="noopener">GitHub</a></li></ul>
 </div></header>
-<main id="main"><div class="ehead" data-n="06"><div class="wrap">
-<div class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#top10">Top 10</a> / PAA06</div>
-<span class="pid"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.7-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.3 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg> PAA06</span><h1>Unauthorized Spending and Personal Commitments</h1>
-<p class="protect"><b>Protects:</b> The exact economic or contractual effect accepted by the person.</p></div></div>
+<main id="main"><div class="ehead" data-n="06"><div class="wrap"><div class="ehead-main"><div class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#top10">Top 10</a> / PAA06</div>
+<span class="pid"><i style="width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 8px color-mix(in srgb,var(--a) 55%,transparent);display:inline-block" aria-hidden="true"></i> PAA06</span><h1>Unauthorized Spending and Personal Commitments</h1>
+<p class="protect"><b>Protects:</b> The exact economic or contractual effect accepted by the person.</p></div></div></div>
 <div class="wrap layout"><nav class="toc" aria-label="On this page"><b>On this page</b>
 <a href="#story">How it fails</a><a href="#overview">Overview</a><a href="#examples">Common examples</a><a href="#scenarios">Scenarios</a><a href="#cases">Real-world cases</a><a href="#prevention">Prevention</a><a href="#test">Test it</a><a href="#crosswalk">Crosswalk</a></nav>
 <article class="prose">
@@ -30,8 +27,8 @@
 <svg viewBox="0 0 900 250" role="img" aria-label="Animated diagram of how Unauthorized Spending and Personal Commitments happens, one step at a time. The captions below describe each step."><g class="edges"></g><g class="nodes"></g><g class="shield" opacity="0"><circle r="17"/><path d="M-6 0l4.5 4.5L7 -4.5"/></g><circle class="packet" r="9" cx="0" cy="0" opacity="0"/></svg>
 <div class="story-cap" aria-live="polite"><span class="tag">Step 1</span><p class="cap"></p></div>
 <div class="story-foot"><div class="sdots"><button class="sdot" type="button" aria-label="Go to step 1"></button><button class="sdot" type="button" aria-label="Go to step 2"></button><button class="sdot" type="button" aria-label="Go to step 3"></button><button class="sdot" type="button" aria-label="Go to step 4"></button></div><div class="legend2"><span class="lg person"><i></i>You or a person</span><span class="lg agent"><i></i>The agent</span><span class="lg service"><i></i>A service or data</span><span class="lg bad"><i></i>Hostile or unverified</span></div></div></figure>
-<p style="margin-top:12px;color:var(--ink2);font-size:14.5px">The animation steps through one representative failure and the control that stops it. Use the arrow buttons to go at your own pace.</p>
-<h2 id="overview">Overview</h2>
+<p style="margin-top:12px;color:var(--ink2);font-size:17.5px">The animation steps through one representative failure and the control that stops it. Use the arrow buttons to go at your own pace.</p>
+<figure class="content-art"><img src="../assets/images/3d/paa06.jpg?v=8" alt="3D illustration of a glossy payment card with an escalating spiral of metallic coins" width="2560" height="1440" loading="lazy"></figure><h2 id="overview">Overview</h2>
 <div class="facts"><div class="fact"><span>Scenarios</span><b>4</b> <small>(4 documented)</small></div><div class="fact"><span>Sourced cases</span><b>5</b></div><div class="fact"><span>Related entries</span><small>PAA05 (counterparty fraud), PAA01 (decision to expand delegation)</small></div></div>
 <p>An agent creates an economic or contractual effect beyond the person&#x27;s accepted terms, including a mistaken purchase, recurring charge, cancellation, or resource bill. The entry protects the exact commitment and its cumulative effect. Outcomes can follow benign misunderstanding even when every login is legitimate.</p>
 <h2 id="examples">Common examples of vulnerability</h2><ul><li>A nonrefundable booking is made for the wrong dates.</li><li>A free trial or comparison step accepts a recurring subscription.</li><li>A payment is repeated after a timeout with unknown outcome.</li><li>Many purchases below the per-action cap exceed the intended total.</li><li>A self-hosted agent loops and burns the person&#x27;s paid API quota.</li><li>Terms change between approval and execution and the old approval is reused.</li></ul>
@@ -60,4 +57,4 @@
 <div class='pager'><a href="PAA05.html"><small>Previous</small>PAA05 Counterparty Deception and Agent Mediated Scams</a><a class="next" href="PAA07.html"><small>Next</small>PAA07 Unauthorized Social Representation</a></div></article></div></main>
 <footer><div class="wrap"><div><b>OWASP Top 10 for Personal AI Agents (PAA10)</b><br>Draft v0.1. An official OWASP documentation project. Licensed under Apache 2.0.</div>
 <div>Maintained by <a href="https://github.com/kenhuangus" rel="noopener">Ken Huang (kenhuangus)</a><br><a href="https://github.com/OWASP/Top-10-for-Personal-Agents" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/OWASP/Top-10-for-Personal-Agents/issues/new/choose" rel="noopener">Report an issue or case</a></div></div></footer>
-<script src="../assets/site.js?v=20261209"></script></body></html>
+<script src="../assets/site.js?v=20261218e"></script></body></html>

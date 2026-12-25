@@ -5,6 +5,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 ### PAA01: Personal Mandate Drift
 
 - [OpenClaw security trust model](https://docs.openclaw.ai/gateway/security/trust-model)
+- [Outside the Prompt: Measuring Where AI Coding Agents Trust Repositories, Tools and Connectors (preprint)](https://doi.org/10.5281/zenodo.23867645)
 - [AI Incident Database #1542 (OpenClaw agent deletes a Meta alignment director's email despite stop commands)](https://incidentdatabase.ai/cite/1542/)
 - [TechCrunch, 23 Feb 2026 (OpenClaw agent deletes a Meta alignment director's email despite stop commands)](https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox/)
 - [Vectara agent-failure case study (Google Antigravity agent wipes a user's D: drive)](https://github.com/vectara/awesome-agent-failures/blob/main/docs/case-studies/google-antigravity-drive-deletion.md)

@@ -15,6 +15,7 @@ const NODES = [
   {
     id: 'mandate',
     label: 'Mandate & Scheduler',
+    shortLabel: 'Mandate',
     color: 0x4f46e5,
     colorHex: '#4f46e5',
     angle: 0,
@@ -27,6 +28,7 @@ const NODES = [
   {
     id: 'accounts',
     label: 'Accounts & Recovery',
+    shortLabel: 'Accounts',
     color: 0xbe123c,
     colorHex: '#be123c',
     angle: Math.PI / 3,
@@ -39,6 +41,7 @@ const NODES = [
   {
     id: 'context',
     label: 'Private Context & Memory',
+    shortLabel: 'Memory',
     color: 0x047857,
     colorHex: '#047857',
     angle: (2 * Math.PI) / 3,
@@ -51,6 +54,7 @@ const NODES = [
   {
     id: 'web',
     label: 'External Web & Mail',
+    shortLabel: 'Web & Mail',
     color: 0xc2410c,
     colorHex: '#c2410c',
     angle: Math.PI,
@@ -63,6 +67,7 @@ const NODES = [
   {
     id: 'payments',
     label: 'Payments & Contracts',
+    shortLabel: 'Payments',
     color: 0x4d7c0f,
     colorHex: '#4d7c0f',
     angle: (4 * Math.PI) / 3,
@@ -75,6 +80,7 @@ const NODES = [
   {
     id: 'social',
     label: 'Social, Home & Stop',
+    shortLabel: 'Social & Stop',
     color: 0x1d4ed8,
     colorHex: '#1d4ed8',
     angle: (5 * Math.PI) / 3,
@@ -714,8 +720,8 @@ function renderTab() {
         <div class="real-box" style="--m:${m.color}">${esc(m.realWorldCase)}</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-        <button type="button" class="btn solid" id="go-vuln" style="padding:9px 16px;font-size:14px;--a:${m.color}">Inspect Vulnerable Code &rarr;</button>
-        <button type="button" class="btn line" id="go-defend" style="padding:9px 16px;font-size:14px">Skip to Defense Challenge</button>
+        <button type="button" class="btn solid" id="go-vuln" style="padding:9px 16px;font-size:17px;--a:${m.color}">Inspect Vulnerable Code &rarr;</button>
+        <button type="button" class="btn line" id="go-defend" style="padding:9px 16px;font-size:17px">Skip to Defense Challenge</button>
       </div>`;
     document.getElementById('go-vuln').onclick = () => { currentTab = 'vuln'; renderTab(); };
     document.getElementById('go-defend').onclick = () => { currentTab = 'defend'; renderTab(); };
@@ -730,7 +736,7 @@ function renderTab() {
         <pre class="codebox"><code>${esc(m.vulnCode)}</code></pre>
       </div>
       <div style="margin-top:16px">
-        <button type="button" class="btn solid" id="go-defend2" style="padding:9px 16px;font-size:14px;--a:${m.color}">Choose the Defense (+100 XP) &rarr;</button>
+        <button type="button" class="btn solid" id="go-defend2" style="padding:9px 16px;font-size:17px;--a:${m.color}">Choose the Defense (+100 XP) &rarr;</button>
       </div>`;
     document.getElementById('go-defend2').onclick = () => { currentTab = 'defend'; renderTab(); };
     bindCopy(m.vulnCode);
@@ -810,7 +816,7 @@ function handleAnswer(chosenIdx) {
     updateStageHUD();
     sync3DScene();
     fb.className = 'feedback show ok';
-    fb.innerHTML = `<strong>&#128737; Guard Deployed (+100 XP)!</strong> ${esc(m.okFeedback)} <div style="margin-top:8px"><button type="button" class="btn solid" id="view-guard-btn" style="padding:7px 14px;font-size:13px;--a:#16a34a">Inspect Mitigation &amp; Guard Code &rarr;</button></div>`;
+    fb.innerHTML = `<strong>&#128737; Guard Deployed (+100 XP)!</strong> ${esc(m.okFeedback)} <div style="margin-top:8px"><button type="button" class="btn solid" id="view-guard-btn" style="padding:8px 14px;font-size:17px;--a:#16a34a">Inspect Mitigation &amp; Guard Code &rarr;</button></div>`;
     document.getElementById('view-guard-btn').onclick = () => { currentTab = 'guard'; renderTab(); };
   } else {
     streak = 0;
@@ -904,14 +910,16 @@ function openDrilldown(nodeIdx) {
   });
 }
 
-function createDomLabel(text, hexColor, isCore, nodeIdx) {
+function createDomLabel(text, hexColor, isCore, nodeIdx, shortText) {
   const layer = document.getElementById('lbl-layer');
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = isCore ? 'node-lbl core' : 'node-lbl';
   const cssHex = '#' + hexColor.toString(16).padStart(6, '0');
   btn.style.setProperty('--nc', cssHex);
-  btn.innerHTML = `<span class="ndot" style="background:${cssHex}"></span><span>${esc(text)}</span>`;
+  btn.title = text;
+  btn.setAttribute('aria-label', text);
+  btn.innerHTML = `<span class="ndot" style="background:${cssHex}"></span><span class="ntxt">${esc(text)}</span>`;
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     openDrilldown(nodeIdx);
@@ -929,18 +937,67 @@ function updateDomLabels() {
   const w = host.clientWidth;
   const h = host.clientHeight;
   if (!w || !h) return;
+  const compact = w < 560;
+  const pad = 6;
   const v = new THREE.Vector3();
+  const placed = [];
   labelItems.forEach((item) => {
+    const txtEl = item.el.querySelector('.ntxt');
+    const desired = compact && item.shortText ? item.shortText : item.fullText;
+    if (txtEl && txtEl.textContent !== desired) txtEl.textContent = desired;
     v.copy(item.anchor);
     v.project(camera);
     const visible = v.z < 1;
     item.el.style.display = visible ? 'inline-flex' : 'none';
     if (visible) {
-      const x = (v.x * 0.5 + 0.5) * w;
-      const y = (-v.y * 0.5 + 0.5) * h;
-      item.el.style.left = `${x.toFixed(1)}px`;
-      item.el.style.top = `${y.toFixed(1)}px`;
+      const lw = item.el.offsetWidth || 100;
+      const lh = item.el.offsetHeight || 28;
+      let x = (v.x * 0.5 + 0.5) * w;
+      let y = (-v.y * 0.5 + 0.5) * h;
+      x = Math.max(pad + lw / 2, Math.min(w - pad - lw / 2, x));
+      y = Math.max(pad + lh / 2, Math.min(h - pad - lh / 2, y));
+      placed.push({ item, x, y, lw, lh });
     }
+  });
+  if (placed.length > 1) {
+    placed.sort((a, b) => a.y - b.y);
+    for (let pass = 0; pass < 4; pass++) {
+      for (let i = 0; i < placed.length; i++) {
+        for (let j = i + 1; j < placed.length; j++) {
+          const a = placed[i];
+          const b = placed[j];
+          const dx = b.x - a.x;
+          const adx = Math.abs(dx);
+          const minX = (a.lw + b.lw) / 2 + 8;
+          const dy = b.y - a.y;
+          const ady = Math.abs(dy);
+          const minY = (a.lh + b.lh) / 2 + 6;
+          if (adx < minX && ady < minY) {
+            const ox = minX - adx;
+            const oy = minY - ady;
+            if (ady < 14 && ox < 72 && a.item.nodeIdx !== -1 && b.item.nodeIdx !== -1) {
+              const dir = dx >= 0 ? 1 : -1;
+              const pushX = ox / 2;
+              a.x -= dir * pushX;
+              b.x += dir * pushX;
+              a.x = Math.max(pad + a.lw / 2, Math.min(w - pad - a.lw / 2, a.x));
+              b.x = Math.max(pad + b.lw / 2, Math.min(w - pad - b.lw / 2, b.x));
+            } else {
+              const dirY = dy >= 0 ? 1 : -1;
+              const pushY = oy / 2;
+              a.y -= dirY * pushY;
+              b.y += dirY * pushY;
+              a.y = Math.max(pad + a.lh / 2, Math.min(h - pad - a.lh / 2, a.y));
+              b.y = Math.max(pad + b.lh / 2, Math.min(h - pad - b.lh / 2, b.y));
+            }
+          }
+        }
+      }
+    }
+  }
+  placed.forEach((p) => {
+    p.item.el.style.left = `${p.x.toFixed(1)}px`;
+    p.item.el.style.top = `${p.y.toFixed(1)}px`;
   });
 }
 
@@ -955,15 +1012,15 @@ function init3D() {
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(host.clientWidth || 640, host.clientHeight || 440);
-  renderer.setClearColor(0xf8fafc, 1);
+  renderer.setClearColor(0xf0eee6, 1);
   host.insertBefore(renderer.domElement, host.firstChild);
 
   scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xf8fafc, 16, 32);
+  scene.fog = new THREE.Fog(0xf0eee6, 16, 32);
 
   camera = new THREE.PerspectiveCamera(40, (host.clientWidth || 640) / (host.clientHeight || 440), 0.1, 100);
   const isMobileView = (host.clientWidth || window.innerWidth) < 600;
-  camera.position.set(0, isMobileView ? 8.6 : 7.0, isMobileView ? 15.2 : 12.6);
+  camera.position.set(0, isMobileView ? 10.6 : 7.8, isMobileView ? 13.4 : 11.4);
 
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -971,9 +1028,11 @@ function init3D() {
   controls.minDistance = 6.8;
   controls.maxDistance = 18;
   controls.maxPolarAngle = Math.PI * 0.46;
+  controls.target.set(0, isMobileView ? -0.1 : -0.25, isMobileView ? 0.25 : 0);
+  controls.update();
 
   // Clean studio lighting
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.35));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d2c2, 1.35));
   const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
   keyLight.position.set(7, 12, 9);
   scene.add(keyLight);
@@ -982,14 +1041,14 @@ function init3D() {
   scene.add(fillLight);
 
   // Clean architectural studio floor grid
-  const grid = new THREE.GridHelper(24, 24, 0xcbd5e1, 0xe2e8f0);
+  const grid = new THREE.GridHelper(24, 24, 0xd8d2c2, 0xe3dfd2);
   grid.position.y = -0.85;
   scene.add(grid);
 
   // Subtle concentric ring on floor
   const floorRing = new THREE.Mesh(
     new THREE.RingGeometry(4.58, 4.72, 72),
-    new THREE.MeshBasicMaterial({ color: 0xcbd5e1, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0xd8d2c2, side: THREE.DoubleSide })
   );
   floorRing.rotation.x = -Math.PI / 2;
   floorRing.position.y = -0.83;
@@ -998,7 +1057,7 @@ function init3D() {
   // Central Personal AI Agent Core Pedestal + Glossy Sphere
   const basePed = new THREE.Mesh(
     new THREE.CylinderGeometry(1.18, 1.35, 0.36, 36),
-    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4, metalness: 0.1 })
+    new THREE.MeshStandardMaterial({ color: 0xe3dfd2, roughness: 0.4, metalness: 0.1 })
   );
   basePed.position.y = -0.66;
   basePed.userData = { nodeIdx: -1 };
@@ -1038,9 +1097,11 @@ function init3D() {
 
   // Crisp Retina HTML label for Core positioned cleanly below pedestal with zero overlap
   labelItems.push({
-    el: createDomLabel('Personal AI Agent Core', 0x2563eb, true, -1),
+    el: createDomLabel('Personal AI Agent Core', 0x2563eb, true, -1, 'Agent Core'),
     anchor: new THREE.Vector3(0, -1.25, 0.4),
     nodeIdx: -1,
+    fullText: 'Personal AI Agent Core',
+    shortText: 'Agent Core',
   });
 
   // Sleek Architectural paa10-guard Shield Dome (smooth glass + 2 clean rings, no messy wireframe)
@@ -1092,7 +1153,7 @@ function init3D() {
     // Hexagonal plinth pedestal (clickable)
     const plinth = new THREE.Mesh(
       new THREE.CylinderGeometry(0.64, 0.74, 0.32, 6),
-      new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45, metalness: 0.08 })
+      new THREE.MeshStandardMaterial({ color: 0xe3dfd2, roughness: 0.45, metalness: 0.08 })
     );
     plinth.position.set(pos.x, -0.68, pos.z);
     plinth.userData = { nodeIdx: i };
@@ -1118,9 +1179,11 @@ function init3D() {
 
     // Crisp Retina HTML label cleanly above each node
     labelItems.push({
-      el: createDomLabel(n.label, n.color, false, i),
+      el: createDomLabel(n.label, n.color, false, i, n.shortLabel),
       anchor: new THREE.Vector3(pos.x, 1.32, pos.z),
       nodeIdx: i,
+      fullText: n.label,
+      shortText: n.shortLabel,
     });
 
     // Architectural spoke connector line
@@ -1305,8 +1368,8 @@ document.getElementById('btn-reset-cam').addEventListener('click', () => {
   if (!webglReady) return;
   const host = document.getElementById('canvas-host');
   const isMobileView = (host.clientWidth || window.innerWidth) < 600;
-  camera.position.set(0, isMobileView ? 8.6 : 7.0, isMobileView ? 15.2 : 12.6);
-  controls.target.set(0, 0, 0);
+  camera.position.set(0, isMobileView ? 10.6 : 7.8, isMobileView ? 13.4 : 11.4);
+  controls.target.set(0, isMobileView ? -0.1 : -0.25, isMobileView ? 0.25 : 0);
   controls.update();
 });
 

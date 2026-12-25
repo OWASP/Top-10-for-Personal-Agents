@@ -4,7 +4,7 @@
 
 # OWASP Top 10 for Personal AI Agents (PAA10)
 
-**Status: Draft v0.1 — Official OWASP Documentation Project.** Project leaders: Ken Huang (lead), Iftach Orr and Dean Issacharoff (co-leads).
+**Status: Draft v0.1 — Official OWASP Documentation Project.** Project leaders: Ken Huang (lead); Iftach Orr, Dean Issacharoff, Bhavya Gupta, and Niv Hoffman (co-leads).
 
 Personal AI agents act across a person's accounts, retain memory, work over time, and speak or transact on their behalf, often with no security administrator. PAA10 identifies where that delegation fails, who must implement each safeguard (person, agent service, integration, or account provider), and how to test it. It builds on the [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) and the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/), and reuses their mechanisms rather than claiming new attack classes. Each entry must add a personal harm pathway and a concrete safeguard or test.
 
@@ -54,7 +54,7 @@ Examples of the product class (Meta Muse, Grok Bot, OpenAI Dots, Instinct, OpenC
 
 ## Contributing
 
-Open an issue or PR. Cases must state evidence type, source, product/version, and publication permission, and use synthetic or consented data. Disclose affiliations and conflicts. Coordinate vulnerability disclosure with affected maintainers first.
+Add your name to the [Contributor Sign-Up Sheet (Google Doc)](https://docs.google.com/document/d/1YF6S9nakYaJ5iGBRqHkHOmu-Rz3NrBulMx1TV73ySt0/edit?usp=sharing), or open an issue or PR. Cases must state evidence type, source, product/version, and publication permission, and use synthetic or consented data. Disclose affiliations and conflicts. Coordinate vulnerability disclosure with affected maintainers first.
 
 Sign up to contribute: add your name, company / affiliation, and LinkedIn profile to the [contributor sign-up sheet](https://docs.google.com/document/d/1YF6S9nakYaJ5iGBRqHkHOmu-Rz3NrBulMx1TV73ySt0/edit?usp=sharing).
 

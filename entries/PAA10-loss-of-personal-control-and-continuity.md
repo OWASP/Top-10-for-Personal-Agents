@@ -5,7 +5,7 @@
 
 ## Description
 
-The person cannot inspect, stop, revoke, recover, or leave an agent arrangement while retaining access to necessary records and activities. The boundary includes live tasks, delegated work, data retention, and provider exit. A missing log or an ineffective stop control becomes a personal risk when the individual cannot establish what happened or regain control without specialist help.
+The person cannot inspect, stop, revoke, recover, or leave an agent arrangement while retaining access to necessary records and activities. Or the agent loses continuity: it stops following the person's current intent. The boundary includes live tasks, delegated work, data retention, and provider exit. A missing log or an ineffective stop control becomes a personal risk when the individual cannot establish what happened or regain control without specialist help.
 
 ## Common Examples of Vulnerability
 
