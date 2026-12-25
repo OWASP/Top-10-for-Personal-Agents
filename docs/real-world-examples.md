@@ -75,5 +75,4 @@ One row per example used in `entries/`. `read` is primary when the source page w
 | PAA10 | 2026-02 | Reported incident | Moltbook exposure leaves agent API tokens and emails to be rotated | secondary |
 | PAA10 | 2026-01 | Reported incident | Runaway iMessage agent stopped only by pulling the power cord | primary |
 | PAA10 | 2026-03 | Reported incident | Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends | secondary |
-| PAA10 | 2026-02-04 | Researcher demonstration | OpenClaw or OpenDoor: removing the attacker's chat channel does not end their control | primary |
 | PAA10 | - | No real-world case found | No documented case of a suspended agent account stranding a person's obligations or records | n/a |

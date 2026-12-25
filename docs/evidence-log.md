@@ -174,5 +174,4 @@ Scenarios with no matching public case yet:
 - PAA10: No documented case of a suspended agent account stranding a person's obligations or records.
 - Cross-cutting: agent-mediated scam rates are unmeasured; current evidence is demonstrations, bank warnings, and vendor telemetry.
 - [Secure.com analysis, 2026 (Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends)](https://www.secure.com/blog/cybersecurity/google-bans-openclaw-users-a-warning-shot-for-the-agentic-ai-era)
-- [Zenity Labs, 4 Feb 2026 (OpenClaw or OpenDoor: removing the attacker's chat channel does not end their control)](https://labs.zenity.io/post/openclaw-or-opendoor-indirect-prompt-injection-makes-openclaw-vulnerable-to-backdoors-and-much-more)
 - [Grith analysis, 2026 (Google suspends paying user accounts running OpenClaw on Gemini and Antigravity backends)](https://grith.ai/blog/openclaw-banned-what-it-means)
