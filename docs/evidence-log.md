@@ -83,6 +83,7 @@ Every source cited by the entries, grouped by entry. Treat each as a lead: sever
 - [CSA research note, 2026 (In-the-wild indirect prompt injection campaigns seeded across public web pages)](https://labs.cloudsecurityalliance.org/research/csa-research-note-indirect-prompt-injection-in-the-wild-2026/)
 ### PAA06: Unauthorized Spending and Personal Commitments
 
+- [Pay Twice: repeated agent payments after an unclear outcome](https://github.com/frostyhand/pay-twice)
 - [Beyond the Mandate: security analysis of the Agent Payments Protocol (AP2)](https://arxiv.org/pdf/2608.23858)
 - [Chargeflow: agentic commerce and Regulation E (vendor)](https://www.chargeflow.io/blog/agentic-commerce-regulation-what-merchants-need-to-know)
 - [Fowler column (Anchorage Daily News reprint) (OpenAI Operator buys eggs a columnist only asked it to find)](https://www.adn.com/alaska-life/2025/02/09/i-let-chatgpts-new-agent-manage-my-life-it-spent-31-on-a-dozen-eggs/)
